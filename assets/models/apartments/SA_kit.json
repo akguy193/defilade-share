@@ -1,0 +1,1056 @@
+{
+  "kit": "SA",
+  "units": "m, Blender axes, Z up",
+  "parts": [
+    {
+      "id": "X_F_PIER0",
+      "whole": {
+        "A": [
+          "SA__X_F_PIER0_A__whole__lo",
+          "SA__X_F_PIER0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_F_PIER0_A__broken__lo",
+          "SA__X_F_PIER0_A__broken__hi"
+        ],
+        "B": [
+          "SA__X_F_PIER0_B__broken__lo",
+          "SA__X_F_PIER0_B__broken__hi"
+        ],
+        "C": [
+          "SA__X_F_PIER0_C__broken__lo",
+          "SA__X_F_PIER0_C__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_F_PIER5"
+      ],
+      "also_used_offset": [
+        [
+          14.225,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_F_PIER1",
+      "whole": {
+        "A": [
+          "SA__X_F_PIER1_A__whole__lo",
+          "SA__X_F_PIER1_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_F_PIER1_A__broken__lo",
+          "SA__X_F_PIER1_A__broken__hi"
+        ],
+        "B": [
+          "SA__X_F_PIER1_B__broken__lo",
+          "SA__X_F_PIER1_B__broken__hi"
+        ],
+        "C": [
+          "SA__X_F_PIER1_C__broken__lo",
+          "SA__X_F_PIER1_C__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_F_PIER2",
+        "M_F_PIER3",
+        "M_F_PIER4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "G_F_PIER3",
+      "whole": {
+        "A": [
+          "SA__G_F_PIER3_A__whole__lo",
+          "SA__G_F_PIER3_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_F_PIER3_A__broken__lo",
+          "SA__G_F_PIER3_A__broken__hi"
+        ],
+        "B": [
+          "SA__G_F_PIER3_B__broken__lo",
+          "SA__G_F_PIER3_B__broken__hi"
+        ],
+        "C": [
+          "SA__G_F_PIER3_C__broken__lo",
+          "SA__G_F_PIER3_C__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "G_F_PIER4"
+      ],
+      "also_used_offset": [
+        [
+          3.425,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "G_F_HEAD3",
+      "whole": {
+        "A": [
+          "SA__G_F_HEAD3_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_F_HEAD3_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_F_HEAD0",
+      "whole": {
+        "A": [
+          "SA__X_F_HEAD0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_F_HEAD0_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_F_HEAD1",
+        "X_F_HEAD2",
+        "M_F_HEAD3",
+        "X_F_HEAD4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_F_SILL0",
+      "whole": {
+        "A": [
+          "SA__X_F_SILL0_A__whole__lo"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_F_SILL0_A__broken__lo"
+        ],
+        "B": [
+          "SA__X_F_SILL0_B__broken__lo"
+        ],
+        "C": [
+          "SA__X_F_SILL0_C__broken__lo"
+        ]
+      },
+      "also_used_at": [
+        "X_F_SILL1",
+        "X_F_SILL2",
+        "M_F_SILL3",
+        "X_F_SILL4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_F_WIN0",
+      "whole": {
+        "A": [
+          "SA__X_F_WIN0_A__whole__lo",
+          "SA__X_F_WIN0_A__whole__hi"
+        ],
+        "B": [
+          "SA__X_F_WIN0_B__whole__lo",
+          "SA__X_F_WIN0_B__whole__hi"
+        ],
+        "C": [
+          "SA__X_F_WIN0_C__whole__lo",
+          "SA__X_F_WIN0_C__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_F_WIN0_A__broken__lo",
+          "SA__X_F_WIN0_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_F_WIN1",
+        "X_F_WIN2",
+        "M_F_WIN3",
+        "X_F_WIN4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "glass"
+    },
+    {
+      "id": "X_B_PIER0",
+      "whole": {
+        "A": [
+          "SA__X_B_PIER0_A__whole__lo",
+          "SA__X_B_PIER0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_B_PIER0_A__broken__lo",
+          "SA__X_B_PIER0_A__broken__hi"
+        ],
+        "B": [
+          "SA__X_B_PIER0_B__broken__lo",
+          "SA__X_B_PIER0_B__broken__hi"
+        ],
+        "C": [
+          "SA__X_B_PIER0_C__broken__lo",
+          "SA__X_B_PIER0_C__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_B_PIER5"
+      ],
+      "also_used_offset": [
+        [
+          14.225,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_B_PIER1",
+      "whole": {
+        "A": [
+          "SA__X_B_PIER1_A__whole__lo",
+          "SA__X_B_PIER1_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_B_PIER1_A__broken__lo",
+          "SA__X_B_PIER1_A__broken__hi"
+        ],
+        "B": [
+          "SA__X_B_PIER1_B__broken__lo",
+          "SA__X_B_PIER1_B__broken__hi"
+        ],
+        "C": [
+          "SA__X_B_PIER1_C__broken__lo",
+          "SA__X_B_PIER1_C__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_B_PIER2",
+        "X_B_PIER3",
+        "X_B_PIER4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_B_HEAD0",
+      "whole": {
+        "A": [
+          "SA__X_B_HEAD0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_B_HEAD0_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "X_B_HEAD1",
+        "X_B_HEAD2",
+        "X_B_HEAD3",
+        "X_B_HEAD4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_B_SILL0",
+      "whole": {
+        "A": [
+          "SA__X_B_SILL0_A__whole__lo"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_B_SILL0_A__broken__lo"
+        ],
+        "B": [
+          "SA__X_B_SILL0_B__broken__lo"
+        ],
+        "C": [
+          "SA__X_B_SILL0_C__broken__lo"
+        ]
+      },
+      "also_used_at": [
+        "G_B_SILL1",
+        "X_B_SILL2",
+        "G_B_SILL3",
+        "X_B_SILL4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "brick"
+    },
+    {
+      "id": "X_B_WIN0",
+      "whole": {
+        "A": [
+          "SA__X_B_WIN0_A__whole__lo",
+          "SA__X_B_WIN0_A__whole__hi"
+        ],
+        "B": [
+          "SA__X_B_WIN0_B__whole__lo",
+          "SA__X_B_WIN0_B__whole__hi"
+        ],
+        "C": [
+          "SA__X_B_WIN0_C__whole__lo",
+          "SA__X_B_WIN0_C__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__X_B_WIN0_A__broken__lo",
+          "SA__X_B_WIN0_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "G_B_WIN1",
+        "X_B_WIN2",
+        "G_B_WIN3",
+        "X_B_WIN4"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "glass"
+    },
+    {
+      "id": "M_B_WIN1",
+      "whole": {
+        "A": [
+          "SA__M_B_WIN1_A__whole__lo",
+          "SA__M_B_WIN1_A__whole__hi"
+        ],
+        "B": [
+          "SA__M_B_WIN1_B__whole__lo",
+          "SA__M_B_WIN1_B__whole__hi"
+        ],
+        "C": [
+          "SA__M_B_WIN1_C__whole__lo",
+          "SA__M_B_WIN1_C__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_B_WIN1_A__broken__lo",
+          "SA__M_B_WIN1_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "M_B_WIN3"
+      ],
+      "also_used_offset": [
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "glass"
+    },
+    {
+      "id": "G_E0_GPIER0",
+      "whole": {
+        "A": [
+          "SA__G_E0_GPIER0_A__whole__lo",
+          "SA__G_E0_GPIER0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_E0_GPIER0_A__broken__lo",
+          "SA__G_E0_GPIER0_A__broken__hi"
+        ],
+        "B": [
+          "SA__G_E0_GPIER0_B__broken__lo",
+          "SA__G_E0_GPIER0_B__broken__hi"
+        ],
+        "C": [
+          "SA__G_E0_GPIER0_C__broken__lo",
+          "SA__G_E0_GPIER0_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "G_E0_GPIER1",
+      "whole": {
+        "A": [
+          "SA__G_E0_GPIER1_A__whole__lo",
+          "SA__G_E0_GPIER1_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_E0_GPIER1_A__broken__lo",
+          "SA__G_E0_GPIER1_A__broken__hi"
+        ],
+        "B": [
+          "SA__G_E0_GPIER1_B__broken__lo",
+          "SA__G_E0_GPIER1_B__broken__hi"
+        ],
+        "C": [
+          "SA__G_E0_GPIER1_C__broken__lo",
+          "SA__G_E0_GPIER1_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "G_E0_GHEAD",
+      "whole": {
+        "A": [
+          "SA__G_E0_GHEAD_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_E0_GHEAD_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E0_GPIER0",
+      "whole": {
+        "A": [
+          "SA__M_E0_GPIER0_A__whole__lo",
+          "SA__M_E0_GPIER0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E0_GPIER0_A__broken__lo",
+          "SA__M_E0_GPIER0_A__broken__hi"
+        ],
+        "B": [
+          "SA__M_E0_GPIER0_B__broken__lo",
+          "SA__M_E0_GPIER0_B__broken__hi"
+        ],
+        "C": [
+          "SA__M_E0_GPIER0_C__broken__lo",
+          "SA__M_E0_GPIER0_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E0_GPIER1",
+      "whole": {
+        "A": [
+          "SA__M_E0_GPIER1_A__whole__lo",
+          "SA__M_E0_GPIER1_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E0_GPIER1_A__broken__lo",
+          "SA__M_E0_GPIER1_A__broken__hi"
+        ],
+        "B": [
+          "SA__M_E0_GPIER1_B__broken__lo",
+          "SA__M_E0_GPIER1_B__broken__hi"
+        ],
+        "C": [
+          "SA__M_E0_GPIER1_C__broken__lo",
+          "SA__M_E0_GPIER1_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E0_GHEAD",
+      "whole": {
+        "A": [
+          "SA__M_E0_GHEAD_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E0_GHEAD_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E0_GSILL",
+      "whole": {
+        "A": [
+          "SA__M_E0_GSILL_A__whole__lo"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E0_GSILL_A__broken__lo"
+        ],
+        "B": [
+          "SA__M_E0_GSILL_B__broken__lo"
+        ],
+        "C": [
+          "SA__M_E0_GSILL_C__broken__lo"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E0_GWIN",
+      "whole": {
+        "A": [
+          "SA__M_E0_GWIN_A__whole__lo",
+          "SA__M_E0_GWIN_A__whole__hi"
+        ],
+        "B": [
+          "SA__M_E0_GWIN_B__whole__lo",
+          "SA__M_E0_GWIN_B__whole__hi"
+        ],
+        "C": [
+          "SA__M_E0_GWIN_C__whole__lo",
+          "SA__M_E0_GWIN_C__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E0_GWIN_A__broken__lo",
+          "SA__M_E0_GWIN_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "glass"
+    },
+    {
+      "id": "G_E1_GPIER0",
+      "whole": {
+        "A": [
+          "SA__G_E1_GPIER0_A__whole__lo",
+          "SA__G_E1_GPIER0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_E1_GPIER0_A__broken__lo",
+          "SA__G_E1_GPIER0_A__broken__hi"
+        ],
+        "B": [
+          "SA__G_E1_GPIER0_B__broken__lo",
+          "SA__G_E1_GPIER0_B__broken__hi"
+        ],
+        "C": [
+          "SA__G_E1_GPIER0_C__broken__lo",
+          "SA__G_E1_GPIER0_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "G_E1_GPIER1",
+      "whole": {
+        "A": [
+          "SA__G_E1_GPIER1_A__whole__lo",
+          "SA__G_E1_GPIER1_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_E1_GPIER1_A__broken__lo",
+          "SA__G_E1_GPIER1_A__broken__hi"
+        ],
+        "B": [
+          "SA__G_E1_GPIER1_B__broken__lo",
+          "SA__G_E1_GPIER1_B__broken__hi"
+        ],
+        "C": [
+          "SA__G_E1_GPIER1_C__broken__lo",
+          "SA__G_E1_GPIER1_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "G_E1_GHEAD",
+      "whole": {
+        "A": [
+          "SA__G_E1_GHEAD_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_E1_GHEAD_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E1_GPIER0",
+      "whole": {
+        "A": [
+          "SA__M_E1_GPIER0_A__whole__lo",
+          "SA__M_E1_GPIER0_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E1_GPIER0_A__broken__lo",
+          "SA__M_E1_GPIER0_A__broken__hi"
+        ],
+        "B": [
+          "SA__M_E1_GPIER0_B__broken__lo",
+          "SA__M_E1_GPIER0_B__broken__hi"
+        ],
+        "C": [
+          "SA__M_E1_GPIER0_C__broken__lo",
+          "SA__M_E1_GPIER0_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E1_GPIER1",
+      "whole": {
+        "A": [
+          "SA__M_E1_GPIER1_A__whole__lo",
+          "SA__M_E1_GPIER1_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E1_GPIER1_A__broken__lo",
+          "SA__M_E1_GPIER1_A__broken__hi"
+        ],
+        "B": [
+          "SA__M_E1_GPIER1_B__broken__lo",
+          "SA__M_E1_GPIER1_B__broken__hi"
+        ],
+        "C": [
+          "SA__M_E1_GPIER1_C__broken__lo",
+          "SA__M_E1_GPIER1_C__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E1_GHEAD",
+      "whole": {
+        "A": [
+          "SA__M_E1_GHEAD_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E1_GHEAD_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E1_GSILL",
+      "whole": {
+        "A": [
+          "SA__M_E1_GSILL_A__whole__lo"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E1_GSILL_A__broken__lo"
+        ],
+        "B": [
+          "SA__M_E1_GSILL_B__broken__lo"
+        ],
+        "C": [
+          "SA__M_E1_GSILL_C__broken__lo"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "brick"
+    },
+    {
+      "id": "M_E1_GWIN",
+      "whole": {
+        "A": [
+          "SA__M_E1_GWIN_A__whole__lo",
+          "SA__M_E1_GWIN_A__whole__hi"
+        ],
+        "B": [
+          "SA__M_E1_GWIN_B__whole__lo",
+          "SA__M_E1_GWIN_B__whole__hi"
+        ],
+        "C": [
+          "SA__M_E1_GWIN_C__whole__lo",
+          "SA__M_E1_GWIN_C__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_E1_GWIN_A__broken__lo",
+          "SA__M_E1_GWIN_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "glass"
+    },
+    {
+      "id": "M_B_BALCONY",
+      "whole": {
+        "A": [
+          "SA__M_B_BALCONY_A__whole__all"
+        ],
+        "B": [
+          "SA__M_B_BALCONY_B__whole__all"
+        ],
+        "C": [
+          "SA__M_B_BALCONY_C__whole__all"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__M_B_BALCONY_A__broken__all"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "concrete"
+    },
+    {
+      "id": "G_F_ENTRY",
+      "whole": {
+        "A": [
+          "SA__G_F_ENTRY_A__whole__all"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__G_F_ENTRY_A__broken__all"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "steel"
+    },
+    {
+      "id": "T_R_ROOF0F",
+      "whole": {
+        "A": [
+          "SA__T_R_ROOF0F_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__T_R_ROOF0F_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "T_R_ROOF1F",
+        "T_R_ROOF2F",
+        "T_R_ROOF3F",
+        "T_R_ROOF4F"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "wood"
+    },
+    {
+      "id": "T_R_ROOF0B",
+      "whole": {
+        "A": [
+          "SA__T_R_ROOF0B_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__T_R_ROOF0B_A__broken__hi"
+        ]
+      },
+      "also_used_at": [
+        "T_R_ROOF1B",
+        "T_R_ROOF2B",
+        "T_R_ROOF3B",
+        "T_R_ROOF4B"
+      ],
+      "also_used_offset": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "wall_material": "wood"
+    },
+    {
+      "id": "T_E0_ROOFEND",
+      "whole": {
+        "A": [
+          "SA__T_E0_ROOFEND_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__T_E0_ROOFEND_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "wood"
+    },
+    {
+      "id": "T_E1_ROOFEND",
+      "whole": {
+        "A": [
+          "SA__T_E1_ROOFEND_A__whole__hi"
+        ]
+      },
+      "broken": {
+        "A": [
+          "SA__T_E1_ROOFEND_A__broken__hi"
+        ]
+      },
+      "also_used_at": [],
+      "also_used_offset": [],
+      "wall_material": "wood"
+    }
+  ]
+}

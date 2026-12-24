@@ -1,0 +1,3196 @@
+{
+  "building": "WF",
+  "units": "m, Blender axes, Z up",
+  "footprint_source": "OpenStreetMap contributors (ODbL)",
+  "pieces": [
+    {
+      "id": "WF__PIER_S000",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            -14.979999999999999,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S000__whole__lo",
+          "WF__PIER_S000__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S000__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S001",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -10.345,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            -9.625,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S001__whole__lo",
+          "WF__PIER_S001__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S001__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_S002",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            -14.979999999999999,
+            -14.1,
+            3.1
+          ],
+          "max": [
+            -10.345,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_S000",
+        "WF__PIER_S001"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_S002__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_S002__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_S003",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -14.979999999999999,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            -10.345,
+            -13.78,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_S003__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_S003__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_S004",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            -14.979999999999999,
+            -13.9675,
+            0.81
+          ],
+          "max": [
+            -10.345,
+            -13.9125,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_S003"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_S004__whole__lo",
+          "WF__GLASS_S004__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_S004__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__WALL_S005",
+      "role": "WALL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -9.625,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            -3.55,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__WALL_S005__whole__lo",
+          "WF__WALL_S005__whole__hi"
+        ],
+        "broken": [
+          "WF__WALL_S005__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S006",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -3.55,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            -2.0125,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S006__whole__lo",
+          "WF__PIER_S006__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S006__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S007",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.9875,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            2.525,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S007__whole__lo",
+          "WF__PIER_S007__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S007__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__DOORWAY_S008",
+      "role": "DOORWAY",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            -2.0125,
+            -14.1,
+            3.1
+          ],
+          "max": [
+            0.9875,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_S006",
+        "WF__PIER_S007"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__DOORWAY_S008__whole__hi"
+        ],
+        "broken": [
+          "WF__DOORWAY_S008__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SIGN_S009",
+      "role": "SIGN",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__DOORWAY_S008"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SIGN_S009__whole__hi"
+        ],
+        "broken": [
+          "WF__SIGN_S009__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S010",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            2.525,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            3.245,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S010__whole__lo",
+          "WF__PIER_S010__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S010__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S011",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            7.88,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            8.6,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S011__whole__lo",
+          "WF__PIER_S011__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S011__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_S012",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            3.245,
+            -14.1,
+            3.1
+          ],
+          "max": [
+            7.88,
+            -13.78,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_S010",
+        "WF__PIER_S011"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_S012__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_S012__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_S013",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            3.245,
+            -14.1,
+            -0.6
+          ],
+          "max": [
+            7.88,
+            -13.78,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_S013__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_S013__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_S014",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            3.245,
+            -13.9675,
+            0.81
+          ],
+          "max": [
+            7.88,
+            -13.9125,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_S013"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_S014__whole__lo",
+          "WF__GLASS_S014__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_S014__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_W015",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -13.78,
+            -0.6
+          ],
+          "max": [
+            -15.379999999999999,
+            -12.54,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_W015__whole__lo",
+          "WF__PIER_W015__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_W015__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_W016",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -9.54,
+            -0.6
+          ],
+          "max": [
+            -15.379999999999999,
+            -8.3,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_W016__whole__lo",
+          "WF__PIER_W016__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_W016__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__DOORWAY_W017",
+      "role": "DOORWAY",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -12.54,
+            3.1
+          ],
+          "max": [
+            -15.379999999999999,
+            -9.54,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_W015",
+        "WF__PIER_W016"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__DOORWAY_W017__whole__hi"
+        ],
+        "broken": [
+          "WF__DOORWAY_W017__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SIGN_W018",
+      "role": "SIGN",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__DOORWAY_W017"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SIGN_W018__whole__hi"
+        ],
+        "broken": [
+          "WF__SIGN_W018__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_W019",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -8.3,
+            -0.6
+          ],
+          "max": [
+            -15.379999999999999,
+            -7.580000000000001,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_W019__whole__lo",
+          "WF__PIER_W019__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_W019__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_W020",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -3.54,
+            -0.6
+          ],
+          "max": [
+            -15.379999999999999,
+            -2.82,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_W020__whole__lo",
+          "WF__PIER_W020__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_W020__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_W021",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -7.580000000000001,
+            3.1
+          ],
+          "max": [
+            -15.379999999999999,
+            -3.54,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_W019",
+        "WF__PIER_W020"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_W021__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_W021__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_W022",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -7.580000000000001,
+            -0.6
+          ],
+          "max": [
+            -15.379999999999999,
+            -3.54,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_W022__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_W022__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_W023",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            -15.567499999999999,
+            -7.580000000000001,
+            0.81
+          ],
+          "max": [
+            -15.5125,
+            -3.54,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_W022"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_W023__whole__lo",
+          "WF__GLASS_W023__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_W023__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__WALL_E024",
+      "role": "WALL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            8.28,
+            -13.78,
+            -0.6
+          ],
+          "max": [
+            8.6,
+            -10.3,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__WALL_E024__whole__lo",
+          "WF__WALL_E024__whole__hi"
+        ],
+        "broken": [
+          "WF__WALL_E024__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S025",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            8.6,
+            -10.3,
+            -0.6
+          ],
+          "max": [
+            9.32,
+            -9.98,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S025__whole__lo",
+          "WF__PIER_S025__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S025__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_S026",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            14.979999999999999,
+            -10.3,
+            -0.6
+          ],
+          "max": [
+            15.7,
+            -9.98,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_S026__whole__lo",
+          "WF__PIER_S026__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_S026__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_S027",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            9.32,
+            -10.3,
+            3.1
+          ],
+          "max": [
+            14.979999999999999,
+            -9.98,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_S025",
+        "WF__PIER_S026"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_S027__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_S027__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_S028",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            9.32,
+            -10.3,
+            -0.6
+          ],
+          "max": [
+            14.979999999999999,
+            -9.98,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_S028__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_S028__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_S029",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            9.32,
+            -10.1675,
+            0.81
+          ],
+          "max": [
+            14.979999999999999,
+            -10.1125,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_S028"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_S029__whole__lo",
+          "WF__GLASS_S029__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_S029__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_E030",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            15.379999999999999,
+            -9.98,
+            -0.6
+          ],
+          "max": [
+            15.7,
+            -7.45,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_E030__whole__lo",
+          "WF__PIER_E030__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_E030__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_E031",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            15.379999999999999,
+            -4.45,
+            -0.6
+          ],
+          "max": [
+            15.7,
+            -1.92,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_E031__whole__lo",
+          "WF__PIER_E031__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_E031__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__DOORWAY_E032",
+      "role": "DOORWAY",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            15.379999999999999,
+            -7.45,
+            3.1
+          ],
+          "max": [
+            15.7,
+            -4.45,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_E030",
+        "WF__PIER_E031"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__DOORWAY_E032__whole__hi"
+        ],
+        "broken": [
+          "WF__DOORWAY_E032__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__WALL_N033",
+      "role": "WALL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.9,
+            -1.92,
+            -0.6
+          ],
+          "max": [
+            8.3,
+            -1.5999999999999999,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__WALL_N033__whole__lo",
+          "WF__WALL_N033__whole__hi"
+        ],
+        "broken": [
+          "WF__WALL_N033__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_N034",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            8.3,
+            -1.92,
+            -0.6
+          ],
+          "max": [
+            9.020000000000001,
+            -1.5999999999999999,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_N034__whole__lo",
+          "WF__PIER_N034__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_N034__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_N035",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            14.979999999999999,
+            -1.92,
+            -0.6
+          ],
+          "max": [
+            15.7,
+            -1.5999999999999999,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_N035__whole__lo",
+          "WF__PIER_N035__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_N035__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_N036",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            9.020000000000001,
+            -1.92,
+            3.1
+          ],
+          "max": [
+            14.979999999999999,
+            -1.5999999999999999,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_N034",
+        "WF__PIER_N035"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_N036__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_N036__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_N037",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            9.020000000000001,
+            -1.92,
+            -0.6
+          ],
+          "max": [
+            14.979999999999999,
+            -1.5999999999999999,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_N037__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_N037__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_N038",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            9.020000000000001,
+            -1.7875,
+            0.81
+          ],
+          "max": [
+            14.979999999999999,
+            -1.7325000000000002,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_N037"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_N038__whole__lo",
+          "WF__GLASS_N038__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_N038__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__WALL_W039",
+      "role": "WALL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.9,
+            -2.5,
+            -0.6
+          ],
+          "max": [
+            1.22,
+            -1.92,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__WALL_W039__whole__lo",
+          "WF__WALL_W039__whole__hi"
+        ],
+        "broken": [
+          "WF__WALL_W039__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__WALL_N040",
+      "role": "WALL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -15.7,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            -9.2,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__WALL_N040__whole__lo",
+          "WF__WALL_N040__whole__hi"
+        ],
+        "broken": [
+          "WF__WALL_N040__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_N041",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -9.2,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            -8.479999999999999,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_N041__whole__lo",
+          "WF__PIER_N041__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_N041__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_N042",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -4.87,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            -4.15,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_N042__whole__lo",
+          "WF__PIER_N042__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_N042__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_N043",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            -8.479999999999999,
+            -2.8200000000000003,
+            3.1
+          ],
+          "max": [
+            -4.87,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_N041",
+        "WF__PIER_N042"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_N043__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_N043__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_N044",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -8.479999999999999,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            -4.87,
+            -2.5000000000000004,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_N044__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_N044__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_N045",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            -8.479999999999999,
+            -2.6875,
+            0.81
+          ],
+          "max": [
+            -4.87,
+            -2.6325,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_N044"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_N045__whole__lo",
+          "WF__GLASS_N045__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_N045__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_N046",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -4.15,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            -3.4300000000000006,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_N046__whole__lo",
+          "WF__PIER_N046__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_N046__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PIER_N047",
+      "role": "PIER",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.18000000000000005,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            0.9,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PIER_N047__whole__lo",
+          "WF__PIER_N047__whole__hi"
+        ],
+        "broken": [
+          "WF__PIER_N047__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__HEAD_N048",
+      "role": "HEAD",
+      "material": "sheet_metal",
+      "boxes": [
+        {
+          "min": [
+            -3.4300000000000006,
+            -2.8200000000000003,
+            3.1
+          ],
+          "max": [
+            0.18000000000000005,
+            -2.5000000000000004,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_N046",
+        "WF__PIER_N047"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__HEAD_N048__whole__hi"
+        ],
+        "broken": [
+          "WF__HEAD_N048__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__SILL_N049",
+      "role": "SILL",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -3.4300000000000006,
+            -2.8200000000000003,
+            -0.6
+          ],
+          "max": [
+            0.18000000000000005,
+            -2.5000000000000004,
+            0.73
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__SILL_N049__whole__lo"
+        ],
+        "broken": [
+          "WF__SILL_N049__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__GLASS_N050",
+      "role": "GLASS",
+      "material": "glass",
+      "boxes": [
+        {
+          "min": [
+            -3.4300000000000006,
+            -2.6875,
+            0.81
+          ],
+          "max": [
+            0.18000000000000005,
+            -2.6325,
+            3.1
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__SILL_N049"
+      ],
+      "see_through": true,
+      "nodes": {
+        "whole": [
+          "WF__GLASS_N050__whole__lo",
+          "WF__GLASS_N050__whole__hi"
+        ],
+        "broken": [
+          "WF__GLASS_N050__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FLOOR_051",
+      "role": "FLOOR",
+      "material": "concrete",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FLOOR_051__whole__lo"
+        ],
+        "broken": []
+      }
+    },
+    {
+      "id": "WF__FLOOR_052",
+      "role": "FLOOR",
+      "material": "concrete",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FLOOR_052__whole__lo"
+        ],
+        "broken": []
+      }
+    },
+    {
+      "id": "WF__FLOOR_053",
+      "role": "FLOOR",
+      "material": "concrete",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FLOOR_053__whole__lo"
+        ],
+        "broken": []
+      }
+    },
+    {
+      "id": "WF__COLUMN_054",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -9.1,
+            1.4,
+            -0.6
+          ],
+          "max": [
+            -8.6,
+            1.9,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_054__whole__lo",
+          "WF__COLUMN_054__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_054__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_055",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.30000000000000004,
+            1.4,
+            -0.6
+          ],
+          "max": [
+            0.8,
+            1.9,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_055__whole__lo",
+          "WF__COLUMN_055__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_055__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_056",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -9.1,
+            5.55,
+            -0.6
+          ],
+          "max": [
+            -8.6,
+            6.05,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_056__whole__lo",
+          "WF__COLUMN_056__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_056__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_057",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.30000000000000004,
+            5.55,
+            -0.6
+          ],
+          "max": [
+            0.8,
+            6.05,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_057__whole__lo",
+          "WF__COLUMN_057__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_057__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_058",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -9.1,
+            9.7,
+            -0.6
+          ],
+          "max": [
+            -8.6,
+            10.2,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_058__whole__lo",
+          "WF__COLUMN_058__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_058__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_059",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.30000000000000004,
+            9.7,
+            -0.6
+          ],
+          "max": [
+            0.8,
+            10.2,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_059__whole__lo",
+          "WF__COLUMN_059__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_059__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_060",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            -9.1,
+            13.48,
+            -0.6
+          ],
+          "max": [
+            -8.6,
+            13.98,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_060__whole__lo",
+          "WF__COLUMN_060__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_060__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_061",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.30000000000000004,
+            13.48,
+            -0.6
+          ],
+          "max": [
+            0.8,
+            13.98,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_061__whole__lo",
+          "WF__COLUMN_061__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_061__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_062",
+      "role": "FIXTURE",
+      "material": "steel",
+      "boxes": [
+        {
+          "min": [
+            -5,
+            1.29,
+            0
+          ],
+          "max": [
+            -4.1,
+            2.01,
+            1.25
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_062__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_062__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_063",
+      "role": "FIXTURE",
+      "material": "steel",
+      "boxes": [
+        {
+          "min": [
+            -5,
+            5.4399999999999995,
+            0
+          ],
+          "max": [
+            -4.1,
+            6.16,
+            1.25
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_063__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_063__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_064",
+      "role": "FIXTURE",
+      "material": "steel",
+      "boxes": [
+        {
+          "min": [
+            -5,
+            9.59,
+            0
+          ],
+          "max": [
+            -4.1,
+            10.309999999999999,
+            1.25
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_064__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_064__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__COLUMN_065",
+      "role": "COLUMN",
+      "material": "brick",
+      "boxes": [
+        {
+          "min": [
+            0.65,
+            -8.55,
+            -0.6
+          ],
+          "max": [
+            1.15,
+            -8.05,
+            4.45
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__COLUMN_065__whole__lo",
+          "WF__COLUMN_065__whole__hi"
+        ],
+        "broken": [
+          "WF__COLUMN_065__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_066",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_S000",
+        "WF__PIER_S001",
+        "WF__HEAD_S002",
+        "WF__WALL_S005",
+        "WF__PIER_W015",
+        "WF__PIER_W016",
+        "WF__DOORWAY_W017",
+        "WF__PIER_W019"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_066__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_066__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_067",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_W016",
+        "WF__PIER_W019",
+        "WF__PIER_W020",
+        "WF__HEAD_W021",
+        "WF__WALL_N040",
+        "WF__PIER_N041"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_067__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_067__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_068",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_S005"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_068__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_068__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_069",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_N040",
+        "WF__PIER_N041",
+        "WF__PIER_N042",
+        "WF__HEAD_N043",
+        "WF__PIER_N046"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_069__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_069__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_070",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_S005",
+        "WF__PIER_S006",
+        "WF__DOORWAY_S008",
+        "WF__COLUMN_065"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_070__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_070__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_071",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_W039",
+        "WF__PIER_N042",
+        "WF__PIER_N046",
+        "WF__PIER_N047",
+        "WF__HEAD_N048",
+        "WF__COLUMN_065"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_071__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_071__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_072",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_S007",
+        "WF__DOORWAY_S008",
+        "WF__PIER_S010",
+        "WF__PIER_S011",
+        "WF__HEAD_S012",
+        "WF__WALL_E024",
+        "WF__PIER_S025",
+        "WF__COLUMN_065"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_072__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_072__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_073",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_065"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_073__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_073__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_074",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_N033",
+        "WF__PIER_N034",
+        "WF__WALL_W039",
+        "WF__PIER_N047"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_074__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_074__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_075",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_E024",
+        "WF__PIER_S025",
+        "WF__PIER_S026",
+        "WF__HEAD_S027",
+        "WF__PIER_E030",
+        "WF__DOORWAY_E032"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_075__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_075__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__ROOF_076",
+      "role": "ROOF",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__PIER_E031",
+        "WF__DOORWAY_E032",
+        "WF__PIER_N034",
+        "WF__PIER_N035",
+        "WF__HEAD_N036"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__ROOF_076__whole__hi"
+        ],
+        "broken": [
+          "WF__ROOF_076__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_077",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_N040",
+        "WF__PIER_N041",
+        "WF__PIER_N042",
+        "WF__HEAD_N043",
+        "WF__PIER_N046",
+        "WF__COLUMN_054"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_077__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_077__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_078",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__WALL_N033",
+        "WF__WALL_W039",
+        "WF__PIER_N042",
+        "WF__PIER_N046",
+        "WF__PIER_N047",
+        "WF__HEAD_N048",
+        "WF__COLUMN_055"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_078__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_078__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_079",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_054",
+        "WF__COLUMN_056"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_079__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_079__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_080",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_055",
+        "WF__COLUMN_057"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_080__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_080__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_081",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_056",
+        "WF__COLUMN_058"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_081__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_081__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_082",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_057",
+        "WF__COLUMN_059"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_082__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_082__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_083",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_058",
+        "WF__COLUMN_060"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_083__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_083__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__CANOPY_084",
+      "role": "CANOPY",
+      "material": "sheet_metal",
+      "boxes": [],
+      "boxes_broken": [],
+      "held_by": [
+        "WF__COLUMN_059",
+        "WF__COLUMN_061"
+      ],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__CANOPY_084__whole__hi"
+        ],
+        "broken": [
+          "WF__CANOPY_084__broken__hi"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_085",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -13.4,
+            -8.65,
+            0
+          ],
+          "max": [
+            -13.25,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_085__whole__lo",
+          "WF__PARTITION_085__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_085__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_086",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -13.25,
+            -4.75,
+            0
+          ],
+          "max": [
+            -8.8,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_086__whole__lo",
+          "WF__PARTITION_086__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_086__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_087",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -13.25,
+            -8.65,
+            0
+          ],
+          "max": [
+            -11.55,
+            -8.5,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_087__whole__lo",
+          "WF__PARTITION_087__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_087__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_088",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            -13.0,
+            -6.4,
+            0
+          ],
+          "max": [
+            -11.35,
+            -5.6000000000000005,
+            0.94
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_088__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_088__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_089",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -8.8,
+            -8.65,
+            0
+          ],
+          "max": [
+            -8.65,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_089__whole__lo",
+          "WF__PARTITION_089__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_089__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_090",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -8.65,
+            -4.75,
+            0
+          ],
+          "max": [
+            -4.200000000000001,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_090__whole__lo",
+          "WF__PARTITION_090__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_090__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_091",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -8.65,
+            -8.65,
+            0
+          ],
+          "max": [
+            -6.950000000000001,
+            -8.5,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_091__whole__lo",
+          "WF__PARTITION_091__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_091__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_092",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            -8.4,
+            -6.4,
+            0
+          ],
+          "max": [
+            -6.75,
+            -5.6000000000000005,
+            0.94
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_092__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_092__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_093",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -4.2,
+            -8.65,
+            0
+          ],
+          "max": [
+            -4.05,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_093__whole__lo",
+          "WF__PARTITION_093__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_093__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_094",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -4.05,
+            -4.75,
+            0
+          ],
+          "max": [
+            0.39999999999999947,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_094__whole__lo",
+          "WF__PARTITION_094__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_094__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_095",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -4.05,
+            -8.65,
+            0
+          ],
+          "max": [
+            -2.35,
+            -8.5,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_095__whole__lo",
+          "WF__PARTITION_095__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_095__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_096",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            -3.8000000000000003,
+            -6.4,
+            0
+          ],
+          "max": [
+            -2.1500000000000004,
+            -5.6000000000000005,
+            0.94
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_096__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_096__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_097",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            0.4,
+            -8.65,
+            0
+          ],
+          "max": [
+            0.55,
+            -4.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_097__whole__lo",
+          "WF__PARTITION_097__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_097__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_098",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            3,
+            -5.35,
+            0
+          ],
+          "max": [
+            5.2,
+            -4.55,
+            0.94
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_098__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_098__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_099",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            5.4,
+            -5.35,
+            0
+          ],
+          "max": [
+            7.6000000000000005,
+            -4.55,
+            0.94
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_099__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_099__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_100",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            7.8,
+            -5.35,
+            0
+          ],
+          "max": [
+            10.0,
+            -4.55,
+            0.94
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_100__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_100__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_101",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            10.4,
+            -8.2,
+            0
+          ],
+          "max": [
+            10.56,
+            -3.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_101__whole__lo",
+          "WF__PARTITION_101__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_101__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_102",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            10.56,
+            -3.76,
+            0
+          ],
+          "max": [
+            13.6,
+            -3.6,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_102__whole__lo",
+          "WF__PARTITION_102__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_102__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_103",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            13.44,
+            -5.4,
+            0
+          ],
+          "max": [
+            13.6,
+            -3.76,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_103__whole__lo",
+          "WF__PARTITION_103__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_103__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_104",
+      "role": "FIXTURE",
+      "material": "steel",
+      "boxes": [
+        {
+          "min": [
+            10.6,
+            -4.35,
+            0
+          ],
+          "max": [
+            12.6,
+            -3.82,
+            1.65
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_104__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_104__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_105",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -6.0,
+            -12.05,
+            0
+          ],
+          "max": [
+            -5.84,
+            -10.2,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_105__whole__lo",
+          "WF__PARTITION_105__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_105__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__PARTITION_106",
+      "role": "PARTITION",
+      "material": "stud_wall",
+      "boxes": [
+        {
+          "min": [
+            -2.95,
+            -12.05,
+            0
+          ],
+          "max": [
+            -2.79,
+            -10.2,
+            3
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__PARTITION_106__whole__lo",
+          "WF__PARTITION_106__whole__hi"
+        ],
+        "broken": [
+          "WF__PARTITION_106__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_107",
+      "role": "FIXTURE",
+      "material": "steel",
+      "boxes": [
+        {
+          "min": [
+            -5.83,
+            -11.98,
+            0
+          ],
+          "max": [
+            -5.15,
+            -10.9,
+            1.85
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_107__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_107__broken__lo"
+        ]
+      }
+    },
+    {
+      "id": "WF__FIXTURE_108",
+      "role": "FIXTURE",
+      "material": "wood",
+      "boxes": [
+        {
+          "min": [
+            3.35,
+            -10.85,
+            0
+          ],
+          "max": [
+            5.7,
+            -10.15,
+            0.91
+          ]
+        }
+      ],
+      "boxes_broken": [],
+      "held_by": [],
+      "see_through": false,
+      "nodes": {
+        "whole": [
+          "WF__FIXTURE_108__whole__lo"
+        ],
+        "broken": [
+          "WF__FIXTURE_108__broken__lo"
+        ]
+      }
+    }
+  ],
+  "doorways": [
+    {
+      "id": "WF__DOORWAY_S008",
+      "centre": [
+        -0.5125,
+        -13.94,
+        0
+      ],
+      "width": 3,
+      "height": 3.1,
+      "faces": "-Y"
+    },
+    {
+      "id": "WF__DOORWAY_W017",
+      "centre": [
+        -15.54,
+        -11.04,
+        0
+      ],
+      "width": 3,
+      "height": 3.1,
+      "faces": "-X"
+    },
+    {
+      "id": "WF__DOORWAY_E032",
+      "centre": [
+        15.54,
+        -5.95,
+        0
+      ],
+      "width": 3,
+      "height": 3.1,
+      "faces": "+X"
+    }
+  ]
+}
