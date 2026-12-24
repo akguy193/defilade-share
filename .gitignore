@@ -1,0 +1,9 @@
+# files that show a real location
+map.json
+paint.png
+preview.png
+height.bin
+build_report.json
+last_source.json
+stores/
+config.py

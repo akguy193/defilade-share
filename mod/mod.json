@@ -1,0 +1,11 @@
+{
+  "id": "hometown_map",
+  "name": "Hometown Map (real terrain)",
+  "short_name": "Hometown Map",
+  "version": "0.5.0",
+  "author": "",
+  "description": "Custom 2.2 km RTS map built from real elevation, street, building and tree-cover data. Map data (c) OpenStreetMap contributors (ODbL); elevation USGS 3DEP; tree canopy USFS/MRLC NLCD. Press F7 at the main menu to start it.",
+  "priority": 160,
+  "depends": [],
+  "entry": "main.gd"
+}
