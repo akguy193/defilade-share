@@ -1,0 +1,11 @@
+{
+  "id": "defilade_cheat_menu",
+  "name": "Defilade Tactical Cheat & Sandbox Menu",
+  "short_name": "Cheat Menu",
+  "version": "1.1.5",
+  "author": "DefiladeSE Team",
+  "description": "Single-Player, Skirmish, Defend, Front Defend, Campaign, Search & Destroy, Survival & Opt-In Private Co-op Host Cheat Menu (Customizable Hotkey, default F10) for Defilade Early Access: Universal Multi-Mode Army Pop-Cap, Supply/Manpower/Strikes/Jets/JDAM/Napalm/Mines/Nukes, Soldier/Vehicle/Building God Mode, Infinite Ammo, Fog Reveal, AI Supply Boost, and cross-faction Sandbox Spawner. PvP Multiplayer is always locked. Requires DefiladeSE.",
+  "priority": 150,
+  "depends": [],
+  "entry": "main.gd"
+}
