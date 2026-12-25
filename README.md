@@ -2,7 +2,7 @@
 
 - `guide/DEFILADE_REAL_MAP_GUIDE.md` - how to make a real-place map for Defilade. Start here.
 - `assets/` - building models and the prompt used to make them. See `assets/README.md`.
-- `mod/` - code of the hometown map mod, a snapshot of version 0.5.0 while it was still being worked on.
+- `mod/` - code of the hometown map mod, a snapshot of version 0.7.0 while it was still being worked on, with the match start fixed for Defilade v0.1.275.
   The guide was written for version 0.4.1 and does not cover `apartments.gd`.
 - `DefiladeSE/` - the mod loader the mods here need, release 1.2.1, unchanged, by the DefiladeSE contributors (MIT, see its `LICENSE`).
   Copy what is inside this folder into the game folder, next to `Defilade.exe`.

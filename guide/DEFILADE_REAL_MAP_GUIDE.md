@@ -152,7 +152,7 @@ With the finished code (Path A) you skip most of that.
 
 A free Nexus Mods account is needed to download DefiladeSE. The person must create it and download the files.
 
-**Versions matter.** The mod reaches into the game's internals by name, so a game update can break it. If your game version is not v0.1.261, expect some fixes to need adjusting. DefiladeSE has also had newer releases since. Its 1.3.0 guide mentions running solo battles in a second process. We never tested that. If the mod does not start a match on a newer version, look at DefiladeSE's battle-process setting first and choose the single-process mode.
+**Versions matter.** The mod reaches into the game's internals by name, so a game update can break it. If your game version is not v0.1.261, expect some fixes to need adjusting. v0.1.275 needed a new way to start the match (section 8.2). DefiladeSE has also had newer releases since. Its 1.3.0 guide mentions running solo battles in a second process. We never tested that. If the mod does not start a match on a newer version, look at DefiladeSE's battle-process setting first and choose the single-process mode.
 
 **Computer power.** The original was built and tested on a PC with an RTX 5080 graphics card. The map is heavier than the game's own maps, so a weaker PC may need fewer buildings and trees (section 14).
 
@@ -410,7 +410,17 @@ The game's scripts are compiled, so their source cannot be read. But Godot can s
 
 ### 8.2 Starting the match
 
-`_launch()` makes a match configuration, picks base map **8** with `map_pick.gd`, `configure(cfg, 8, 0)`, sets RTS mode (**4**), and calls `game.net_build_match(cfg)`. Base map 8 ("Autumn") was chosen because it is green and is the game's largest at 2.2 km (half-width 1118.8 m). Our first try used map 9 (desert, hidden). Others in this game version: 0 Towns and Trenches, 1 Desert Towns, 2 Villages, 3 Snow Farms, 4 Countryside, 5 Rivers, 10 Desert River, 15 Eastern Front Village, 17 Realistic Autumn. Only 8 has been tested with the finished mod.
+`_launch()` makes a match configuration, picks base map **8** with `map_pick.gd`, `configure(cfg, 8, 0)`, sets RTS mode (**4**), and starts the match (see the note on v0.1.275 below). Base map 8 ("Autumn") was chosen because it is green and is the game's largest at 2.2 km (half-width 1118.8 m). Our first try used map 9 (desert, hidden). Others in this game version: 0 Towns and Trenches, 1 Desert Towns, 2 Villages, 3 Snow Farms, 4 Countryside, 5 Rivers, 10 Desert River, 15 Eastern Front Village, 17 Realistic Autumn. Only 8 has been tested with the finished mod.
+
+**Changed in Defilade v0.1.275.** Up to v0.1.261 the mod called `game.net_build_match(cfg)`. Since v0.1.275 that only closes the menu and starts nothing, with no error. The mod now calls `game._start_match(cfg)`, and must first do what the menu's own PLAY button does:
+
+| Step | Without it |
+|---|---|
+| `_menu_backdrop = false`, before the start | The match is taken for the battle behind the menu: no starting FOB, vehicles or full squad |
+| `hud.ui_on = true`, before the start | No interface: no cards on the right |
+| Open the pause menu once and close it, after the start | Escape does not open the pause menu |
+
+There is no loading card with this start, so the screen can seem frozen for about 30 seconds while the buildings go up. Do not close the window.
 
 ### 8.3 The build phases
 
@@ -1203,10 +1213,35 @@ func _launch() -> void:
 	if game.has_method("_hide_demos"):
 		game.call("_hide_demos")
 	_api.log_info("starting the match")
-	if game.has_method("net_build_match"):
-		game.call("net_build_match", cfg)
+	# since v0.1.275 net_build_match() only closes the menu when no net game is on
+	if game.has_method("_start_match"):
+		if game.has_method("_menus_away"):
+			game.call("_menus_away")
+		# what the menu's own PLAY does first: this is no longer the battle behind the menu (or there is
+		# no FOB and no first section), and the interface is on (or there are no cards)
+		if _api.has_prop(game, "_menu_backdrop"):
+			game.set("_menu_backdrop", false)
+		var hud = game.get("hud")
+		if hud != null and _api.has_prop(hud, "ui_on"):
+			hud.set("ui_on", true)
+		await game.call("_start_match", cfg)
+		_ready_pause_menu(game, cfg)
 	else:
-		game.call("_start_match", cfg)
+		game.call("net_build_match", cfg)
+
+# A match not begun from the menu's buttons has no pause menu, and Escape will not make one.
+# Made once and shut again, Escape opens and shuts it as in any other match.
+func _ready_pause_menu(game, cfg) -> void:
+	await get_tree().create_timer(2.0).timeout
+	if not is_instance_valid(game) or game.get("cfg") != cfg or not _api.is_in_match():
+		return
+	if not _api.has_prop(game, "pause_menu") or game.get("pause_menu") != null or not game.has_method("_open_pause_menu"):
+		return
+	game.call("_open_pause_menu")
+	var pm = game.get("pause_menu")
+	if pm != null and pm.has_method("close"):
+		pm.call("close")
+		_api.log_info("pause menu ready")
 ```
 
 ### F2. Catching the arena

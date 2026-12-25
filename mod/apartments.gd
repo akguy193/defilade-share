@@ -46,6 +46,10 @@ func _kit(code: String) -> Dictionary:
 		for i in range((p.get("also_used_at", []) as Array).size()):
 			var o: Array = p["also_used_offset"][i]
 			at.append([p["also_used_at"][i], Vector3(o[0], o[2], -o[1])])
+		# a flat roof lies just where the game's own does and the two flicker through each other
+		if str(p["id"]).begins_with("T_") and _is_flat(got, p):
+			for a in at:
+				a[1] += Vector3(0.0, 0.06, 0.0)
 		for a in at:
 			var side := str(a[0]).get_slice("_", 1)
 			var s := {}
@@ -59,6 +63,15 @@ func _kit(code: String) -> Dictionary:
 			slots[a[0]] = s
 	_kits[code] = {"slots": slots, "mats": mats}
 	return _kits[code]
+
+func _is_flat(got: Dictionary, p: Dictionary) -> bool:
+	var top := 0.0
+	for look in p["whole"]:
+		for nm in p["whole"][look]:
+			for key in got[nm]:
+				for v in got[nm][key][0]:
+					top = maxf(top, v.y)
+	return top < 1.5
 
 # from the kit's 12.0 m deep walls to the game's 12.32
 func _fit(part: Dictionary, off: Vector3, side: String) -> Dictionary:
@@ -85,7 +98,7 @@ func _fit(part: Dictionary, off: Vector3, side: String) -> Dictionary:
 
 # ------------------------------------------------------------------ the blocks
 
-func take(b, code: String) -> bool:
+func take(b, code: String, paint: Array = []) -> bool:
 	var k := _kit(code)
 	if k.is_empty():
 		home._api.log_error("the apartment kit %s could not be read" % code)
@@ -93,7 +106,7 @@ func take(b, code: String) -> bool:
 	var L = b.layout
 	var u: Vector3 = L.u_dir()
 	var v: Vector3 = L.v_dir()
-	var e := {"b": b, "L": L, "kit": k, "n": (L.sections as Array).size(), "basis": Basis(u, Vector3.UP, -v), "zero": L.to_world(0.0, 0.0, 0.0), "made": {}, "src": {}, "cut": {}, "roof": false, "side": {}, "holes": 0}
+	var e := {"b": b, "L": L, "kit": k, "n": (L.sections as Array).size(), "basis": Basis(u, Vector3.UP, -v), "zero": L.to_world(0.0, 0.0, 0.0), "made": {}, "src": {}, "cut": {}, "roof": false, "side": {}, "holes": 0, "paint": paint, "focus": -99, "awake": 0, "shown": 0, "hurt": false, "redrawn": false, "ready": false, "foot": (L.rect as Rect2).grow(0.6)}
 	e["flip"] = (e["basis"] as Basis).determinant() < 0.0
 	for i in range((L.walls as Array).size()):
 		var w = L.walls[i]
@@ -103,42 +116,131 @@ func take(b, code: String) -> bool:
 	for s in range(e["n"]):
 		for f in range(int(b.storeys) + 1):
 			_see(e, s, f)
+	e["ready"] = true
 	return true
 
+# A storey is only drawn afresh after a hit or when the player looks into it, so a block at rest is
+# looked over now and then, and one where something is going on every frame.
+const TURN := 12
+var _turn := 0
 func tick(dt: float) -> void:
 	_look_t -= dt
-	var ask := _look_t <= 0.0
-	if ask:
+	_turn = (_turn + 1) % TURN
+	if _look_t <= 0.0:
 		_look_t = 0.3
+		_see_roofs()
+	for i in range(_blocks.size()):
+		var e: Dictionary = _blocks[i]
+		var b = e["b"]
+		if not is_instance_valid(b):
+			continue
+		if int(b.focus) != e["focus"] or b._queued or not (b._dirty as Dictionary).is_empty():
+			e["focus"] = int(b.focus)
+			e["awake"] = 90
+		elif e["awake"] > 0:
+			e["awake"] -= 1
+		elif i % TURN != _turn:
+			continue
+		for s in range(e["n"]):
+			for f in range(int(b.storeys) + 1):
+				_see(e, s, f)
+	_stand_in()
+
+# ------------------------------------------------------------------ a block at rest is one thing to draw
+
+# The game draws each storey of each section by itself, and ours have three or four materials each:
+# thousands of draws for a whole estate. While nothing has happened to a block and nobody looks into
+# it, one mesh with all of it stands in. A sheet of far_view.gd, from higher up, goes before both.
+const JOIN_A_FRAME := 2
+var joined := true
+func _stand_in() -> void:
+	var left := JOIN_A_FRAME
 	for e in _blocks:
 		var b = e["b"]
 		if not is_instance_valid(b):
 			continue
-		if ask:
-			_see_roof(e)
-		for s in range(e["n"]):
-			for f in range(int(b.storeys) + 1):
-				_see(e, s, f)
+		if not e.has("cell"):
+			if home._far == null or (home._far._cells as Array).is_empty():
+				return
+			e["cell"] = {}
+			var c: Vector2 = (e["L"].rect as Rect2).get_center()
+			for q in home._far._cells:
+				for r in q["rects"]:
+					if r.has_point(c):
+						e["cell"] = q
+		var sheet: bool = e["cell"].get("state", 0) == 1
+		if not e["hurt"] and ((b.cell as PackedByteArray).has(0) or e["redrawn"]):
+			e["hurt"] = true
+		var one: bool = joined and not sheet and not e["hurt"] and not e["roof"] and int(b.focus) == -1 and b.visible
+		if one and not e.has("one"):
+			if left <= 0:
+				one = false
+			else:
+				left -= 1
+				_join(e)
+		var want := 2 if sheet else (1 if one else 0)
+		if want == e["shown"]:
+			continue
+		e["shown"] = want
+		if e.has("one"):
+			e["one"].visible = want == 1
+		if want != 2:      # a sheet hides the storeys itself
+			for mi in b._mesh:
+				if mi != null and is_instance_valid(mi) and mi.is_inside_tree():
+					RenderingServer.instance_set_visible(mi.get_instance(), want == 0 and mi.is_visible_in_tree())
+		if e["hurt"] and e.has("one"):
+			e["one"].queue_free()
+			e.erase("one")
 
-# men on the roof, or the player looking there: the pitched roof is lifted off the flat one
-func _see_roof(e: Dictionary) -> void:
+func _join(e: Dictionary) -> void:
 	var b = e["b"]
-	var on: bool = int(b.focus) == int(b.storeys)
-	if not on:
-		var r: Rect2 = (e["L"].rect as Rect2).grow(0.6)
-		var y: float = b.global_position.y + STOREY * float(b.storeys) - 0.6
-		for m in home._api.get_soldiers():
-			if is_instance_valid(m) and m.global_position.y > y and r.has_point(Vector2(m.global_position.x, m.global_position.z)):
-				on = true
-				break
-	if on != e["roof"]:
-		e["roof"] = on
-		for s in range(e["n"]):
-			_dress(e, s, int(b.storeys))
-	if (b.roof_holes as Array).size() != e["holes"]:
-		e["holes"] = (b.roof_holes as Array).size()
-		for s in range(e["n"]):
-			_dress(e, s, int(b.storeys))
+	var tools := {}
+	for mi in b._mesh:
+		if mi == null or not is_instance_valid(mi) or mi.mesh == null:
+			continue
+		for q in range(mi.mesh.get_surface_count()):
+			var m = mi.mesh.surface_get_material(q)
+			if not tools.has(m):
+				tools[m] = SurfaceTool.new()
+			tools[m].append_from(mi.mesh, q, mi.transform)
+	var out := ArrayMesh.new()
+	for m in tools:
+		var n := out.get_surface_count()
+		tools[m].commit(out)
+		if out.get_surface_count() > n:
+			out.surface_set_material(n, m)
+	var one := MeshInstance3D.new()
+	one.name = "Joined"
+	one.mesh = out
+	one.visible = false
+	b.add_child(one)
+	e["one"] = one
+
+# men on the roof whom the player can see, or the player looking there: the pitched roof is lifted off the flat one
+func _see_roofs() -> void:
+	var up: Array = []
+	for m in home._api.get_soldiers():
+		if is_instance_valid(m) and not m.fog_hidden and not m.dead:
+			var p: Vector3 = m.global_position
+			if p.y > home._ts.gy(p.x, p.z) + STOREY:
+				up.append(p)
+	for e in _blocks:
+		var b = e["b"]
+		if not is_instance_valid(b):
+			continue
+		var on: bool = int(b.focus) == int(b.storeys)
+		if not on and not up.is_empty():
+			var r: Rect2 = e["foot"]
+			var y: float = b.global_position.y + STOREY * float(b.storeys) - 0.6
+			for p in up:
+				if p.y > y and r.has_point(Vector2(p.x, p.z)):
+					on = true
+					break
+		if on != e["roof"] or (b.roof_holes as Array).size() != e["holes"]:
+			e["roof"] = on
+			e["holes"] = (b.roof_holes as Array).size()
+			for s in range(e["n"]):
+				_dress(e, s, int(b.storeys))
 
 func _see(e: Dictionary, s: int, f: int) -> void:
 	var b = e["b"]
@@ -147,6 +249,7 @@ func _see(e: Dictionary, s: int, f: int) -> void:
 	if mi == null or not is_instance_valid(mi):
 		return
 	if mi.mesh != e["made"].get(i):      # the game has drawn it afresh
+		e["redrawn"] = e["ready"]
 		e["src"][i] = mi.mesh
 		_dress(e, s, f)
 	# the game wears its cut-off look over the whole mesh; ours is cut by leaving out what is above
@@ -247,7 +350,10 @@ func _put(e: Dictionary, by: Dictionary, slot: String, alive: bool, s: int, up: 
 	var looks: Array = k["whole" if alive else "broken"]
 	if looks.is_empty():
 		return
-	var v: Dictionary = looks[(salt * 7 + s * 3) % looks.size()]
+	var n: int = (salt * 7 + s * 3) % looks.size()
+	if alive and looks.size() == 2:      # two bricks: one of them for the whole of a section
+		n = int(e["paint"][s]) if s < (e["paint"] as Array).size() else 0
+	var v: Dictionary = looks[n]
 	var x := Transform3D(e["basis"], e["zero"] + (e["basis"] as Basis) * Vector3(float(s) * SECTION, up, 0.0))
 	var nx := Transform3D(e["basis"], Vector3.ZERO)
 	for h in ["lo", "all", "hi"]:
@@ -334,12 +440,22 @@ func _walls(e: Dictionary, s: int, f: int, cut: bool, by: Dictionary) -> void:
 				note["odd piece"] = int(p.role)
 				continue
 		_put(e, by, _name(e, f, side, part), p.alive, s, up, cut, int(p.id), to)
-	if f == 0 and not cut:
+	if f == 0 and not cut and not _walled(e, s):
 		_put(e, by, "G_F_ENTRY", entry, s, up, cut, s)
 	if f > 0:
 		for q in [[1, 0], [3, 1]]:
 			if not sills.has("B%d" % q[0]) and b.balcony_dealt(s, f, q[1]):
 				_balcony(e, by, "M_B_BALCONY", b.balcony_alive(s, f, q[1]), s, up, cut, 6.0 * float(q[1]))
+
+# a neighbour stands against this door: there is no room for a porch
+func _walled(e: Dictionary, s: int) -> bool:
+	var at: Vector3 = e["zero"] + (e["basis"] as Basis) * Vector3(float(s) * SECTION + 10.5, 0.0, 1.0)
+	for d in home._def["plots"]:
+		if d.has("kit"):
+			var r: Array = d["rect"]
+			if Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])).grow(0.2).has_point(Vector2(at.x, at.z)):
+				return true
+	return false
 
 func _balcony(e: Dictionary, by: Dictionary, slot: String, alive: bool, s: int, up: float, cut: bool, along: float) -> void:
 	var z: Vector3 = e["zero"]

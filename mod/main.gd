@@ -55,6 +55,8 @@ func _mod_init(api) -> void:
 	add_child(late)
 
 func _mod_unload() -> void:
+	_saving_back()
+	_room_for_hills(false)
 	if _hills != null:
 		_hills.end()
 	if _far != null:
@@ -93,10 +95,35 @@ func _launch() -> void:
 	if game.has_method("_hide_demos"):
 		game.call("_hide_demos")
 	_api.log_info("starting the match")
-	if game.has_method("net_build_match"):
-		game.call("net_build_match", cfg)
+	# since v0.1.275 net_build_match() only closes the menu when no net game is on
+	if game.has_method("_start_match"):
+		if game.has_method("_menus_away"):
+			game.call("_menus_away")
+		# what the menu's own PLAY does first: this is no longer the battle behind the menu (or there is
+		# no FOB and no first section), and the interface is on (or there are no cards)
+		if _api.has_prop(game, "_menu_backdrop"):
+			game.set("_menu_backdrop", false)
+		var hud = game.get("hud")
+		if hud != null and _api.has_prop(hud, "ui_on"):
+			hud.set("ui_on", true)
+		await game.call("_start_match", cfg)
+		_ready_pause_menu(game, cfg)
 	else:
-		game.call("_start_match", cfg)
+		game.call("net_build_match", cfg)
+
+# A match not begun from the menu's buttons has no pause menu, and Escape will not make one.
+# Made once and shut again, Escape opens and shuts it as in any other match.
+func _ready_pause_menu(game, cfg) -> void:
+	await get_tree().create_timer(2.0).timeout
+	if not is_instance_valid(game) or game.get("cfg") != cfg or not _api.is_in_match():
+		return
+	if not _api.has_prop(game, "pause_menu") or game.get("pause_menu") != null or not game.has_method("_open_pause_menu"):
+		return
+	game.call("_open_pause_menu")
+	var pm = game.get("pause_menu")
+	if pm != null and pm.has_method("close"):
+		pm.call("close")
+		_api.log_info("pause menu ready")
 
 # ------------------------------------------------------------------ the arena
 
@@ -113,7 +140,7 @@ func _on_node_added(n: Node) -> void:
 				_take_trench.call_deferred(n)
 				return
 		if _is_command(n):
-			_take_command.call_deferred(n)
+			_command_due = n      # not before the match is on: see _process
 			return
 		if n is MultiMeshInstance3D and n.get_parent() == _arena and str(n.name).begins_with("FarBoxes"):
 			if _far != null:
@@ -148,6 +175,7 @@ func _on_node_added(n: Node) -> void:
 	n.set("hometown", self)
 	_active = true
 	_arena = n
+	_playing = false
 	_settle_on = false
 	_settle_due = false
 	_box_seen = 0
@@ -155,6 +183,9 @@ func _on_node_added(n: Node) -> void:
 	_sweep_i = 0
 	_swept.clear()
 	_net_tried = 0
+	_general_tried = 0
+	_bursts_tried = 0
+	_strikes_tried = 0
 	_blocks_done.clear()
 	_trees_seen = false
 	_floor_y.clear()
@@ -540,6 +571,7 @@ const NOT_SETTLED := ["HometownFar", "HometownFarBatches", "HometownSheets", "Te
 var _fresh: Array = []
 var _sweep_i := 0
 var _swept := {}
+var _sweeping := false
 func settle_new(a) -> void:
 	_tally = {}
 	var done := {}
@@ -574,10 +606,11 @@ func _sweep(a: Node) -> void:
 			var k: int = c.multimesh.instance_count if c.multimesh != null else 0
 			if _swept.get(id) == k:
 				continue
-			_swept[id] = k
 		if str(c.name) in NOT_SETTLED or str(c.name).begins_with("FarBoxes"):
 			continue
+		_sweeping = true      # the grass is hundreds of patches under one node: only what changed is read
 		_settle_node(c, {}, 0)
+		_sweeping = false
 
 func _settle_node(n: Node3D, done: Dictionary, depth: int) -> void:
 	if done.has(n):
@@ -591,6 +624,9 @@ func _settle_node(n: Node3D, done: Dictionary, depth: int) -> void:
 		return
 	if n is MultiMeshInstance3D and n.multimesh != null and n.multimesh.transform_format == MultiMesh.TRANSFORM_3D:
 		var mm: MultiMesh = n.multimesh
+		if _sweeping and _swept.get(n.get_instance_id()) == mm.instance_count:
+			return
+		_swept[n.get_instance_id()] = mm.instance_count
 		var hit := 0
 		for i in range(mm.instance_count):
 			var t := mm.get_instance_transform(i)
@@ -774,6 +810,143 @@ func _top(whole: Script, body: String):
 	return out
 
 const NET_ASKS := ["placement_error", "can_place", "ctd_site_error", "ctd_helipad_ground", "build_facility", "build_fob"]
+# The computer's general looks for ground to build on by the same rules, and on our hills found none
+# at all: it never had a barracks or a factory, and its army never grew.
+const GENERAL_ASKS := ["_facility_site", "_shed_site", "_ring_site", "_radar_site", "_docks_site"]
+var _general_tried := 0
+func _take_general(n) -> void:
+	if _hills == null or n == null or _general_tried > 5 or n.has_meta(&"hometown_general"):
+		return
+	_general_tried += 1
+	var sc = n.get_script()
+	var src: String = _hills._wraps(sc, [], [], [], GENERAL_ASKS)
+	var sub = null
+	if str(sc.resource_path) != "":
+		sub = _make_sub(str(sc.resource_path), 'extends "%s"\n' % sc.resource_path + src)
+	else:
+		var body := ""
+		for l in src.split("\n"):
+			body += ("\t" + l if l != "" else "") + "\n"
+		sub = _top(sc, body)
+	if sub != null and _swap(n, sub):
+		n.hills = _hills
+		n.set_meta(&"hometown_general", true)
+		_api.log_info("the general builds on the hills")
+	elif _general_tried == 5:
+		_api.log_warn("the general keeps to flat land")
+
+# A burst digs its hole only where the ground lies at nought: the game takes anything higher for a roof
+# or a deck. On our hills no shell ever left a mark, so we dig for it, by the game's own measure. Its
+# fragments are thrown for every burst that would have dug and for no other, so we listen there.
+const BLAST_K: Array[float] = [1.15, 1.4, 1.7, 1.0, 1.9, 1.35, 2.35, 2.85]      # by explosion_fx.Kind
+const BURST_TOP := 30.0
+var _bursts_tried := 0
+func _take_bursts(game) -> void:
+	# roads and paths lie over the ground in a sheet of their own, new with each match: it has to
+	# open where a hole is
+	var field = _arena.get("craters")
+	if field != null and _over != null and not field.get("_mats").has(_over):
+		field.apply_to(_over)
+	# the game keeps its effects from match to match, and with them what we made of them
+	var n = game.get_node_or_null("FX/Shrapnel")
+	if n != null and n.has_meta(&"hometown_bursts"):
+		n.home = self
+		return
+	if n == null or _bursts_tried > 5:
+		return
+	_bursts_tried += 1
+	var sc = n.get_script()
+	var body := _replace(sc, "burst", {}, "super.burst(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)\n\tif is_instance_valid(home):\n\t\thome.dig(a0, a1, a3, a4, a5)")
+	var sub = _make_sub(str(sc.resource_path), 'extends "%s"\nvar home = null\n' % sc.resource_path + body.replace("Dictionary = null", "Dictionary = {}"))
+	if sub == null or not _swap(n, sub):
+		_api.log_warn("shells leave no craters: the fragments kept their own script")
+		return
+	n.home = self
+	n.set_meta(&"hometown_bursts", true)
+	_api.log_info("shells dig craters on the hills")
+
+func dig(at: Vector3, deck: float, rel: float, kind: int, shock: bool) -> void:
+	if not _active or _ts == null or not is_instance_valid(_arena) or kind < 0 or kind >= BLAST_K.size():
+		return
+	var y: float = _ts.gy(at.x, at.z)
+	# at nought the game has dug already; well over the ground it is a roof, a bridge or a burst in the air
+	if deck < 0.5 or deck > y + 1.0 or at.y > y + BURST_TOP or _in_water(at.x, at.z):
+		return
+	var r := 1.85 * pow(BLAST_K[kind] * rel, 1.6)
+	if kind < 2 and not shock:
+		r *= 0.5
+	r = clampf(r, 0.5 if kind < 2 and not shock else 1.0, 4.5 if kind < 2 and not shock else 9.0)
+	var field = _arena.get("craters")
+	if field != null:
+		field.stamp(Vector3(at.x, y, at.z), r, clampf((r - 1.6) / 3.6, 0.2, 1.0))
+
+# What a bullet or a splinter throws up is told by its height alone: above a hand's breadth it is a
+# roof, and stone dust flies. So a hit on the ground is dealt as if at nought, and set up on the hill.
+const STRIKE := """
+var home = null
+var lift := 0.0
+func _place(a0: Vector3, a1: Vector3, a2: Vector3, a3: float, a4: float, a5: bool) -> bool:
+	if not is_instance_valid(home) or a1.y < 0.6 or a0.y < 0.3:
+		return super._place(a0, a1, a2, a3, a4, a5)
+	var up: float = home.on_ground(a0)
+	if up <= 0.0:
+		return super._place(a0, a1, a2, a3, a4, a5)
+	var was: Array = Array(_cursor)
+	if lumps != null:
+		lumps.set(&"lift", up)
+	var r: bool = super._place(Vector3(a0.x, 0.02, a0.z), a1, a2, a3, a4, a5)
+	if lumps != null:
+		lumps.set(&"lift", 0.0)
+	if not r:
+		return r
+	for b in range(was.size()):
+		if _cursor[b] == was[b]:
+			continue
+		for n in [_batches[b], _shadows[b]]:
+			if n != null and n.multimesh != null and was[b] < n.multimesh.instance_count:
+				var t: Transform3D = n.multimesh.get_instance_transform(was[b])
+				if t.origin.y < up * 0.5:
+					t.origin.y += up
+					n.multimesh.set_instance_transform(was[b], t)
+					if n == _batches[b]:
+						_xf[b][was[b]] = t
+		var top: Vector3 = _hi[b]
+		_hi[b] = Vector3(top.x, maxf(top.y, up + 6.0), top.z)
+	return r
+"""
+const LUMP := """
+var lift := 0.0
+func throw(a0: Vector3, a1: Vector3, a2: Vector3, a3: float, a4: int, a5: String, a6: String, a7: Color, a8: bool, a9: float, a10: float = 0.0) -> void:
+	super.throw(Vector3(a0.x, a0.y + lift, a0.z), a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
+"""
+# how far the ground here is above nought, if this point lies on it; else nothing
+func on_ground(at: Vector3) -> float:
+	if not _active or _ts == null:
+		return 0.0
+	var y: float = _ts.gy(at.x, at.z)
+	return at.y - 0.02 if y > 0.3 and absf(at.y - y) < 0.5 else 0.0
+
+var _strikes_tried := 0
+func _take_strikes(game) -> void:
+	var n = game.get_node_or_null("FX/Strikes")
+	if n != null and n.has_meta(&"hometown_strikes"):
+		n.home = self
+		return
+	if n == null or _strikes_tried > 5:
+		return
+	_strikes_tried += 1
+	var l = n.get("lumps")
+	var ls = l.get_script() if l != null else null
+	var lsub = _make_sub(str(ls.resource_path), 'extends "%s"\n' % ls.resource_path + LUMP) if ls != null else null
+	var sc = n.get_script()
+	var sub = _make_sub(str(sc.resource_path), 'extends "%s"\n' % sc.resource_path + STRIKE)
+	if sub == null or lsub == null or not _swap(l, lsub) or not _swap(n, sub):
+		_api.log_warn("hits on the ground throw stone dust: the strikes kept their own script")
+		return
+	n.home = self
+	n.set_meta(&"hometown_strikes", true)
+	_api.log_info("hits on the hills throw earth")
+
 var _net_tried := 0
 func _take_net(n) -> void:
 	if _hills == null or _net_tried > 20 or n.has_meta(&"hometown_net"):
@@ -865,6 +1038,51 @@ func cut_at(m: ShaderMaterial, y: float) -> ShaderMaterial:
 		_cut_mats[k] = d
 	return _cut_mats[k]
 
+const PLAIN := """
+var ht_plain := false
+func _no_balconies(list):
+	if ht_plain:
+		for o in list:
+			if int(o["hole"]) == 1:
+				o["hole"] = 0
+				o["lo"] = SILL
+	return list
+
+"""
+func _layout_sub():
+	var q := "res://scripts/world/panel_layout.gd"
+	return _make_sub(q, 'extends "%s"\n' % q + FLOORS + PLAIN + _replace(load(q), "storey_of_y", {}, "return super.storey_of_y(a0 - ht_y if a0 > ht_y - 2.0 else a0)") + _replace(load(q), "openings", {}, "return _no_balconies(super.openings(a0, a1))"))
+
+# A block without balconies: the game deals them itself in raise_block, so its layout is made and
+# altered here first, and the block put down in the game's lists as raise_block would.
+func _raise_plain(a, r: Rect2, storeys: int, sd: int, yard_lo: bool):
+	var L = load("res://scripts/world/panel_layout.gd").make(r, storeys, sd, yard_lo)
+	var sub = _layout_sub()
+	if L == null or sub == null or not _swap(L, sub):
+		return a.call("raise_block", r, storeys, sd, yard_lo, 0.0, false)
+	L.ht_plain = true
+	var bk = load("res://scripts/world/panel_block.gd").new()
+	bk.name = "PanelBlock%d" % (a.blocks as Array).size()
+	(a as Node).add_child(bk)
+	bk.raise(a, L, int(a.style), 0.0)
+	for i in bk._balc_shapes:      # it hangs them whatever the wall is like
+		for cs in bk._balc_shapes[i]:
+			if is_instance_valid(cs):
+				cs.free()
+	bk._balc_shapes.clear()
+	for i in range(bk._balc_dead.size()):
+		bk._balc_dead[i] = 1
+	for i in range(bk.slots.size() - 1, -1, -1):
+		if L.to_local(bk.slots[i].position).y > 12.35:
+			bk.slots.remove_at(i)
+	a.blocks.append(bk)
+	a.buildings.append(bk.building)
+	a.frames.append(null)
+	a._no_build.append(r.grow(0.32))
+	for s in bk.slots:
+		a.upper_slots.append(s)
+	return bk
+
 func _take_walls(bk) -> void:
 	var y: float = bk.global_position.y
 	var p := "res://scripts/world/panel_block.gd"
@@ -875,8 +1093,7 @@ func _take_walls(bk) -> void:
 		bk.set("ht", self)
 	else:
 		_tell("block kept its own heights")
-	var q := "res://scripts/world/panel_layout.gd"
-	var lsub = _make_sub(q, 'extends "%s"\n' % q + FLOORS + _replace(load(q), "storey_of_y", {}, "return super.storey_of_y(a0 - ht_y if a0 > ht_y - 2.0 else a0)"))
+	var lsub = _layout_sub()
 	if lsub != null and _swap(bk.layout, lsub):
 		bk.layout.set("ht_y", y)
 
@@ -952,7 +1169,7 @@ func _lift(o: Node3D) -> bool:
 	return dy != 0.0
 
 # towers, guns, pits, bunkers, crates and mines hang under the game itself
-const LOOSE := ["/world/", "/logistics/", "units/mg_nest", "units/mortar_emp", "units/atgm_launcher", "units/ammo_crate", "units/barrow", "units/stretcher", "units/porter", "weapons/ied", "weapons/mine", "vehicles/rearm"]
+const LOOSE := ["/world/", "/logistics/", "units/mg_nest", "units/mortar_emp", "units/atgm_launcher", "units/ammo_crate", "units/barrow", "units/stretcher", "units/porter", "fx/smoke_cloud", "weapons/ied", "weapons/mine", "vehicles/rearm"]
 const NOT_LOOSE := ["world/arena", "world/trench", "world/terra"]
 func _path_of(n: Node) -> String:
 	var sc = n.get_script()
@@ -982,7 +1199,7 @@ class Late extends Node:
 			home.hold_hatches()
 			home.hold_view()
 			home.hold_foot()
-			if home._flats != null and home._active:
+			if home._flats != null and home._active and home._playing:
 				home._flats.tick(dt)
 	func _physics_process(dt: float) -> void:
 		if home != null and is_instance_valid(home):
@@ -1517,7 +1734,27 @@ func _physics_process(_dt: float) -> void:
 		if g != null and g.get("soldiers") is Array:
 			_hills.hold_up(g.soldiers)
 
+# The view is drawn from a plane laid for flat land: what stands on higher ground low on the screen
+# was nearer than that and was sliced open or left out. It is set back while our map is up.
+const SET_BACK := 30.0
+var _near := 0.0
+var _playing := false
+var _command_due = null
+func _room_for_hills(on: bool) -> void:
+	var game = _api.get_game()
+	var c = game.get("camera") if game != null else null
+	if not (c is Camera3D):
+		return
+	if on and c.near > 0.0:
+		_near = c.near
+		c.near = _near - SET_BACK
+	elif not on and c.near < 0.0 and _near > 0.0:
+		c.near = _near
+
 func _process(dt: float) -> void:
+	_room_for_hills(_active and is_instance_valid(_arena))
+	if not _save_off.is_empty() and not (_active and is_instance_valid(_arena)):
+		_saving_back()
 	if not _active or _ts == null or not is_instance_valid(_arena):
 		return
 	_settle_t -= dt
@@ -1534,6 +1771,12 @@ func _process(dt: float) -> void:
 					_take_kept(f)
 			if not net.has_meta(&"hometown_net"):
 				_take_net(net)
+			_raise_gates(net)
+			_no_saving()
+			if _playing:
+				_take_general(game.get_node_or_null("RtsCommander"))
+				_take_bursts(game)
+				_take_strikes(game)
 		if _blocks_done.is_empty() and _arena.get("buildings") is Array and (_arena.get("buildings") as Array).size() > 0:
 			var nb := take_floors(_arena)
 			if nb > 0:
@@ -1545,15 +1788,25 @@ func _process(dt: float) -> void:
 	if (_settle_due or not _fresh.is_empty()) and _settle_t == 0.5:
 		_settle_due = false
 		settle_new(_arena)
-	elif _settle_on:
+	elif _settle_on and _playing:
 		_sweep(_arena)
-	if not _joined.is_empty():
+	# While the map loads the game walks through its own steps and waits for them one by one. A script
+	# changed under a step that is waiting ends it without a word: the game then waited for ever, gave
+	# up after twenty seconds, and the match began with no men and no bases on either side.
+	if not _playing:
+		_playing = _api.is_in_match()
+	if _playing and _command_due != null:
+		var cn = _command_due
+		_command_due = null
+		if is_instance_valid(cn):
+			_take_command(cn)
+	if _playing and not _joined.is_empty():
 		_part_joined()
-	if _far != null:
+	if _playing and _far != null:
 		_far.tick()
 		if game != null:
 			_far.look(float(game.get("_cam_zoom")))
-	if game != null:
+	if _playing and game != null:
 		for s in _stores:
 			if is_instance_valid(s):
 				s.look(float(game.get("_cam_zoom")))
@@ -1561,6 +1814,46 @@ func _process(dt: float) -> void:
 	var piv = game.get_node_or_null("CamPivot") if game != null else null
 	if piv is Node3D:
 		piv.position.y = lerpf(piv.position.y, _ts.gy(piv.position.x, piv.position.z), minf(1.0, dt * 6.0))
+
+# The game can save a match on this map but not bring it back: it builds one of its own maps first,
+# lays the saved battle over that, and stops answering. So its button is off while ours is up.
+var _save_off: Array = []
+var _save_t := 0
+func _no_saving() -> void:
+	_save_t += 1
+	if not _playing or _save_t % 4 != 0:
+		return
+	var game = _api.get_game()
+	if game == null:
+		return
+	for c in game.get_children():
+		if not (c is CanvasLayer or c is Control):
+			continue
+		for b in c.find_children("*", "Button", true, false):
+			if str(b.text).strip_edges().to_upper() == "SAVE GAME" and not b.disabled:
+				b.disabled = true
+				b.tooltip_text = "Saving does not work on the Hometown Map"
+				if not _save_off.has(b):
+					_save_off.append(b)
+
+func _saving_back() -> void:
+	for b in _save_off:
+		if is_instance_valid(b):
+			b.disabled = false
+			b.tooltip_text = ""
+	_save_off.clear()
+
+# A lorry's run is over when it is back at the edge of the map, a point kept at height nought: on our
+# hills none ever got there, and each made one delivery and stood at the gate for good.
+func _raise_gates(net) -> void:
+	var gs = net.get("gates")
+	if not _playing or not (gs is Array):
+		return
+	for i in range(gs.size()):
+		if gs[i] is Vector3 and is_finite(gs[i].x):
+			var y: float = _ts.gy(gs[i].x, gs[i].z)
+			if absf(gs[i].y - y) > 0.5:
+				gs[i] = Vector3(gs[i].x, y, gs[i].z)
 
 func _pivot_down() -> void:
 	var game = _api.get_game()
@@ -1849,7 +2142,7 @@ func _copy_house(a, from: int, c: Vector2, y: float, sz: Vector2) -> Dictionary:
 
 # The physics engine holds 65536 bodies and a flat block alone takes two hundred. Past the limit
 # soldiers get none and cannot walk, so outlying blocks keep all their walls in a single body.
-const WHOLE_BLOCKS := 70
+const WHOLE_BLOCKS := 30
 const JOINED_A_FRAME := 300
 var _joined: Array = []     # [the box, its share of the single body]
 var _joined_i := 0
@@ -1947,6 +2240,15 @@ func _raise_far(a, far: Array, temps: Array) -> int:
 	return n
 
 # asphalt, lane lines, paths and water laid over the ground by a second pass on the same sheet
+var _paint_im: Image = null
+func _in_water(x: float, z: float) -> bool:
+	if _paint_im == null:
+		return false
+	var w := _paint_im.get_width()
+	var i := int((x / (2.0 * _ext) + 0.5) * w)
+	var j := int((z / (2.0 * _ext) + 0.5) * _paint_im.get_height())
+	return i >= 0 and j >= 0 and i < w and j < _paint_im.get_height() and _paint_im.get_pixel(i, j).a > 0.5
+
 func _paint_material() -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = FileAccess.get_file_as_string(_api.resolve_path("paint.gdshader"))
@@ -1954,6 +2256,7 @@ func _paint_material() -> ShaderMaterial:
 	m.shader = sh
 	m.render_priority = -20
 	var im := Image.load_from_file(_api.resolve_path("paint.png"))
+	_paint_im = im.duplicate()
 	im.generate_mipmaps()
 	m.set_shader_parameter("paint", ImageTexture.create_from_image(im))
 	m.set_shader_parameter("ext", _ext)
@@ -2071,7 +2374,7 @@ func _raise(a) -> void:
 		var real = null
 		if int(d["block"]) == 1:
 			blocks += 0 if d.has("kit") else 1
-			var bk = a.call("raise_block", Rect2(c - sz * 0.5, sz), int(d["storeys"]), int(d.get("seed", 4100 + i * 37)), bool(d.get("yard_lo", true)), 0.0, false)
+			var bk = _raise_plain(a, Rect2(c - sz * 0.5, sz), int(d["storeys"]), int(d["seed"]), bool(d["yard_lo"])) if d.has("plain") else a.call("raise_block", Rect2(c - sz * 0.5, sz), int(d["storeys"]), int(d.get("seed", 4100 + i * 37)), bool(d.get("yard_lo", true)), 0.0, false)
 			if bk is Node3D:
 				also.append(bk)
 				if d.has("kit"):
@@ -2080,7 +2383,7 @@ func _raise(a) -> void:
 			a.call("spawn_building", Vector3(c.x, 0.0, c.y), sz, 4100 + i * 37, fr, int(d["storeys"]), false)
 		a.call("lift_since", mark, float(d["y"]), also)
 		if real != null and _flats != null:
-			_flats.take(real, str(d["kit"]))
+			_flats.take(real, str(d["kit"]), d.get("paint", []))
 		if int(d["block"]) == 0 and int(d.get("big", 0)) == 0 and temps.size() < 40 and i % 5 == 0:
 			temps.append(_copy_house(a, kids, c, float(d["y"]), sz))
 		_share_plaster(a, kids)
@@ -2105,6 +2408,7 @@ var _store_sub: GDScript = null
 func _raise_stores(a) -> void:
 	_stores.clear()
 	var said := {}
+	var lib := {}
 	for d in _def.get("stores", []):
 		_breathe()
 		if _store_sub == null:
@@ -2120,7 +2424,9 @@ func _raise_stores(a) -> void:
 			a.call("reserve", Rect2(at.x + float(r[0]), at.y + float(r[1]), float(r[2]), float(r[3])))
 		var mark = a.call("lift_mark")
 		var s = _store_sub.new()
-		s.name = "Store" + str(d["code"])
+		s.name = "Store%d%s" % [_stores.size(), d["code"]]
+		s.turn = int(d.get("turn", 0))
+		s.lib = lib
 		s.wings = d.get("wings", [])
 		var bad: String = s.stand(a, at, str(d["code"]), _api.resolve_path("stores"), d["rooms"], d["also"], int(a.get("style")))
 		if bad != "":
@@ -2130,7 +2436,8 @@ func _raise_stores(a) -> void:
 		a.call("lift_since", mark, float(d["y"]), [])
 		s.settle_at(float(d["y"]))
 		_stores.append(s)
-		said[d["code"]] = s.notes
+		s.lib = {}
+		said[str(d.get("id", d["code"]))] = s.notes
 	_report["stores"] = said
 
 # the game's own planter sets out our trees in place of its woods and hedges

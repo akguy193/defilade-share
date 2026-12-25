@@ -125,6 +125,7 @@ func end() -> void:
 		_surf.code = _surf_code
 	_surf_code = ""
 	_seen.clear()
+	_asked.clear()
 	_open.clear()
 	_tops.clear()
 	_slots_done.clear()
@@ -658,6 +659,7 @@ func tick(dt: float) -> void:
 	if _t > 0.0 or runs == null or not is_instance_valid(runs) or tn == null or not is_instance_valid(tn):
 		return
 	_t = 0.1
+	_look_n += 1
 	bend()
 
 func bend() -> void:
@@ -703,7 +705,7 @@ func _look(n: Node3D, depth: int) -> void:
 				if _seen.get(id) != mm.instance_count:
 					_seen[id] = mm.instance_count
 					n.custom_aabb = AABB(Vector3(-_half, -5, -_half), Vector3(_half * 2.0, 90, _half * 2.0))
-			else:
+			elif _ask_now(n, id, mm):
 				_shift(n, mm)
 	elif n is MeshInstance3D and n.mesh != null and n.mesh.get_surface_count() > 0:
 		var mid: int = n.mesh.get_instance_id()
@@ -756,6 +758,20 @@ func _tall(bb: AABB) -> AABB:
 			lo = minf(lo, h)
 			hi = maxf(hi, h)
 	return AABB(Vector3(bb.position.x, bb.position.y + lo - 2.0, bb.position.z), Vector3(bb.size.x, bb.size.y + hi - lo + 4.0, bb.size.z))
+
+# Asking where a copy stands makes the game wait for the graphics card. So only what has changed is
+# asked, for half a second after it did, and of the rest one every few looks.
+var _asked := {}
+var _look_n := 0
+func _ask_now(n, id: int, mm: MultiMesh) -> bool:
+	var a = _asked.get(id)
+	if a == null or a[0] != mm.get_instance_id() or a[1] != mm.instance_count or a[2] != mm.visible_instance_count:
+		_asked[id] = [mm.get_instance_id(), mm.instance_count, mm.visible_instance_count, 5]
+		return true
+	if a[3] > 0:
+		a[3] -= 1
+		return true
+	return (_look_n + id / 16) % 64 == 0
 
 func _shift(n, mm: MultiMesh) -> void:
 	var a := mm.get_instance_transform(0).origin

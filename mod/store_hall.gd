@@ -27,6 +27,8 @@ var wings: Array = []       # rooms by number, a list for each house the game is
 var houses: Array = []
 var _drawn: Array = []
 var _mats := {}
+var turn := 0               # quarter turns to the left, seen from above
+var lib := {}               # models read before, for those that stand in several places
 
 func _read(path: String, mats: Dictionary) -> Dictionary:
 	var d := GLTFDocument.new()
@@ -129,6 +131,31 @@ func _out_of(c: Vector3, sz: Vector3) -> Vector3:
 			return -d
 	return d
 
+# a copy of the model for this place: its own, since windowsills are changed in it
+func _turned(all: Dictionary) -> Dictionary:
+	var t := Transform3D(Basis(Vector3.UP, turn * PI * 0.5).orthonormalized(), Vector3.ZERO)
+	var out := {}
+	for nm in all:
+		var by := {}
+		for key in all[nm]:
+			var a: Array = all[nm][key]
+			by[key] = [t * (a[0] as PackedVector3Array), t * (a[1] as PackedVector3Array), a[2]]
+		out[nm] = by
+	return out
+
+func _turn_boxes(man: Dictionary) -> void:
+	for _i in range(turn):
+		for e in man["pieces"]:
+			for b in e["boxes"]:
+				var lo: Array = b["min"]
+				var hi: Array = b["max"]
+				b["min"] = [-float(hi[1]), lo[0], lo[2]]
+				b["max"] = [-float(lo[1]), hi[0], hi[2]]
+		for d in man["doorways"]:
+			var c: Array = d["centre"]
+			d["centre"] = [-float(c[1]), c[0]]
+			d["faces"] = {"+X": "+Y", "+Y": "-X", "-X": "-Y", "-Y": "+X"}[d["faces"]]
+
 # everything stands at height nought here, as the game's own does, and is lifted after
 func stand(arena_v: Node, at: Vector2, code_v: String, dir: String, rects: Array, also: Array, style_v: int) -> String:
 	var t0 := Time.get_ticks_msec()
@@ -136,10 +163,15 @@ func stand(arena_v: Node, at: Vector2, code_v: String, dir: String, rects: Array
 	code = code_v
 	style = style_v
 	origin = Vector3(at.x, 0.0, at.y)
-	var man = JSON.parse_string(FileAccess.get_file_as_string(dir + "/" + code + "_manifest.json"))
-	var got := _read(dir + "/" + code + ".glb", _mats)
-	if not (man is Dictionary) or got.is_empty():
+	if not lib.has(code):
+		var ms := {}
+		lib[code] = [FileAccess.get_file_as_string(dir + "/" + code + "_manifest.json"), _read(dir + "/" + code + ".glb", ms), ms]
+	var man = JSON.parse_string(lib[code][0])
+	_mats = lib[code][2]
+	if not (man is Dictionary) or lib[code][1].is_empty():
 		return "the model could not be read"
+	var got := _turned(lib[code][1])
+	_turn_boxes(man)
 	for r in rects:
 		_rects.append(Rect2(at.x + float(r[0]), at.y + float(r[1]), float(r[2]), float(r[3])))
 	rect = _rects[0]
@@ -244,6 +276,7 @@ func stand(arena_v: Node, at: Vector2, code_v: String, dir: String, rects: Array
 	box_count = 0
 	for p in pieces:
 		box_count += p.boxes.size()
+		rect = rect.merge(Rect2(p.aabb.position.x, p.aabb.position.z, p.aabb.size.x, p.aabb.size.z))
 	var fl := _child(_mesh_of(_floor), "Floor")
 	fl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for k in _cells:
@@ -352,7 +385,8 @@ func _house(man: Dictionary, whole: Rect2) -> void:
 			b.rect = b.rect.merge(_rects[int(q)])
 			b.wings.append(_rects[int(q)])
 			b.wing_h.append(eave)
-			b.rooms.append(rooms[int(q)])
+			if _rects.size() == 1 or _rects[int(q)].get_area() > 60.0:
+				b.rooms.append(rooms[int(q)])
 			of[rooms[int(q)]] = b
 		b.centre = Vector3(b.rect.get_center().x, 0.0, b.rect.get_center().y)
 		b.wall_col = Color(0.78, 0.75, 0.68)
@@ -429,8 +463,17 @@ func settle_at(y: float) -> void:
 
 # ------------------------------------------------------------------ drawing
 
+# whole, broken, or gone: the torn edges of a roof hang on only while something still stands under them
+const GONE := 2
 func _state(p) -> int:
-	return 1 if p.alive else 0
+	if p.alive:
+		return 1
+	if _kind[p.id - 1] in ["ROOF", "CANOPY"] and not p.held_by.is_empty():
+		for h in p.held_by:
+			if pieces[h - 1].alive:
+				return 0
+		return GONE
+	return 0
 
 func _draw() -> void:
 	for i in range(pieces.size()):
@@ -477,7 +520,10 @@ func _paint_cell(k) -> void:
 	var hi: Array = []
 	for i in _cells[k][2]:
 		var p = pieces[i]
-		var whole := _state(p) == 1
+		var now := _state(p)
+		if now == GONE:
+			continue
+		var whole := now == 1
 		var st: Array = _parts[i]["whole" if whole else "broken"]
 		lo.append_array(st[0])
 		hi.append_array(st[1])
