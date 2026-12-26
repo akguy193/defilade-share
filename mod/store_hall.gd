@@ -482,22 +482,25 @@ func _draw() -> void:
 			_stale[_cell[i]] = true
 			_hurt = true
 
-# a lintel goes with either of its piers, a roof with half of what bears it
+# What bears nothing any more comes down, a round at a time, until a round brings nothing more down.
 func _drop_unheld(gone: PackedInt32Array) -> void:
-	var more := true
-	while more:
-		more = false
-		for i in range(pieces.size()):
-			var p = pieces[i]
-			if not p.alive or p.held_by.is_empty():
-				continue
-			var lost := 0
-			for h in p.held_by:
-				if not pieces[h - 1].alive:
-					lost += 1
-			if lost > 0 and (lost * 2 >= p.held_by.size() or _kind[i] in ["HEAD", "DOORWAY"]):
-				_kill_one(p.id, gone)
-				more = true
+	var falling := _unborne()
+	while not falling.is_empty():
+		for i in falling:
+			_kill_one(i + 1, gone)
+		falling = _unborne()
+
+# the standing pieces that have lost too much of what is under them: a lintel goes with either of its
+# piers, a roof once no more than half is left
+func _unborne() -> Array:
+	return range(pieces.size()).filter(func(i):
+		if not pieces[i].alive:
+			return false
+		var under := Array(pieces[i].held_by)
+		var left := under.filter(func(h): return pieces[h - 1].alive).size()
+		if left == under.size():
+			return false
+		return left <= under.size() * 0.5 or _kind[i] in ["HEAD", "DOORWAY"])
 
 # the game's halls darken what is gone in their own shader; ours is drawn afresh
 func take_blast(at: Vector3, radius: float, power: float) -> PackedInt32Array:

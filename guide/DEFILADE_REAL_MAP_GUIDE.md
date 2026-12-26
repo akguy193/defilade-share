@@ -200,11 +200,12 @@ Everything is free, needs no account or key, and is downloaded by `fetch_area.py
 
 1. Download a square of heights in metres around the chosen centre.
 2. Rotate it to match the street grid (section 7 explains why).
-3. Sample it every **4 m** to make a 621 × 621 grid.
-4. Smooth it lightly (Gaussian blur, 1.6 cells) to remove bumps.
-5. Smooth it more under roads, and make it level under each building.
-6. Subtract the lowest height, so the map starts near 0. The full original map reached about 70 m above its lowest point. Heights are **true scale**, not exaggerated.
-7. Slope the land down to the game's flat plain just outside the border.
+3. Read **where the picture really lies from the tags inside the TIFF**, not from the box that was asked for. The elevation server is asked in degrees and returns a box that is square in *degrees*, which is taller than it is wide in metres (about 28 % taller at 39° north). Our first map ignored this: every hill was squeezed north to south and did not match the streets. The script in Appendix C reads the tags.
+4. Sample it every **4 m** to make a 621 × 621 grid.
+5. Smooth it lightly (Gaussian blur, 1.6 cells) to remove bumps.
+6. Smooth it more under roads, and make it level under each building.
+7. Subtract the lowest height, so the map starts near 0. The full original map reached about 70 m above its lowest point. Heights are **true scale**, not exaggerated.
+8. Slope the land down to the game's flat plain just outside the border.
 
 ### Problems we had with the sources
 
@@ -523,6 +524,7 @@ The general cure, used many times: before the game's function runs, convert heig
 |---|---|---|---|
 | 28 | Shell damage did not show on the bank | The combined picture was not redrawn | Redraw the damaged part |
 | 29 | White walls glared, distant model had dark walls | Material values too bright for the game's sun, and the distant model needed its own fix | Tone materials down, and check both views |
+| 30 | Hills did not line up with streets and streams, streets were far too steep across | The elevation picture covers more ground north to south than was asked for, and the builder stretched it over the square | Take the position and scale from the TIFF's own tags. **Check:** streets should be nearly level from side to side (about 2 % on average), and streams should run along the low ground |
 
 ### Mistakes in our own testing
 
@@ -852,8 +854,13 @@ W=[(t,[(x*c-y*s,x*s+y*c) for x,y in p]) for t,p in W]
 print('rotated %.1f deg'%-math.degrees(ang))
 g=np.arange(-EXT,EXT+1,GS,dtype=float);n=len(g);X,Z=np.meshgrid(g,g)
 def samp(f,X,Z):
-    ux,uz=X*c+Z*s,-X*s+Z*c;a=np.array(Image.open(f)).astype(float);m=a.shape[0]
-    return ndi.map_coordinates(a,[(uz+SRC)/(2*SRC)*m-.5,(ux+SRC)/(2*SRC)*m-.5],order=1,mode='nearest')
+    ux,uz=X*c+Z*s,-X*s+Z*c;im=Image.open(f);a=np.array(im).astype(float);mz,mx=a.shape;t=im.tag_v2
+    if 33550 in t and 33922 in t:   # the file says itself where it lies; the elevation server widens the box that was asked for
+        (px,py),(x0,y0)=t[33550][:2],t[33922][3:5]
+        ix,iz=(lon+ux/kx-x0)/px-.5,(y0-lat+uz/ky)/py-.5
+    else: ix,iz=(ux+SRC)/(2*SRC)*mx-.5,(uz+SRC)/(2*SRC)*mz-.5
+    assert ix.min()>-1.5 and iz.min()>-1.5 and ix.max()<mx+.5 and iz.max()<mz+.5,f+' does not cover the map'
+    return ndi.map_coordinates(a,[iz,ix],order=1,mode='nearest')
 H=ndi.gaussian_filter(samp('geo/dem.tif',X,Z),1.6)
 inside=np.maximum(abs(X),abs(Z))<=HALF
 print('height %.1f..%.1f'%(H[inside].min(),H[inside].max()));H-=H[inside].min()-BASE
