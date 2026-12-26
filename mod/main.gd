@@ -43,6 +43,8 @@ func _mod_init(api) -> void:
 	_api.register_setting("with_roads", {"type": "bool", "label": "Real roads", "default": true})
 	_api.register_setting("with_buildings", {"type": "bool", "label": "Real buildings", "default": true})
 	_api.register_setting("with_trees", {"type": "bool", "label": "Real trees", "default": true})
+	_api.register_setting("with_lawns", {"type": "bool", "label": "Real lawns", "default": true})
+	_api.register_setting("with_street", {"type": "bool", "label": "Real street furniture", "default": true})
 	_api.register_hotkey("start_hometown", KEY_F7, "Start Hometown Map", _start)
 	add_to_group(&"hometown_map")
 	get_tree().node_added.connect(_on_node_added)
@@ -62,6 +64,8 @@ func _mod_unload() -> void:
 	if _far != null:
 		_far.end()
 	_tints_back()
+	_lawn_back()
+	_street_down()
 	if get_tree() != null and get_tree().node_added.is_connected(_on_node_added):
 		get_tree().node_added.disconnect(_on_node_added)
 
@@ -360,6 +364,8 @@ func _ground_on(ts) -> void:
 
 func _ground_off() -> void:
 	_active = false
+	_lawn_back()
+	_street_down()
 	if _hills != null:
 		_hills.end()
 		_hills = null
@@ -479,6 +485,8 @@ func built(a) -> void:
 		s.join()
 	_report["settled"] = settle(a)
 	_settle_on = true
+	_lawn_feet(a)
+	_street_up(a)
 	if _far != null:
 		_far.ready_for(a)
 		_far.lots(a)
@@ -567,7 +575,7 @@ var _trees_seen := false
 # Later on only what is new is looked at, twice, and a few of the old each frame. Going over the
 # whole map each time something was added held the game up for half a second.
 const SWEEP_US := 250
-const NOT_SETTLED := ["HometownFar", "HometownFarBatches", "HometownSheets", "TerrainProps", "Deck", "Terraces2", "TrenchRuns", "FloorBody"]
+const NOT_SETTLED := ["HometownFar", "HometownFarBatches", "HometownSheets", "TerrainProps", "Deck", "Terraces2", "TrenchRuns", "FloorBody", "HometownStreet"]
 var _fresh: Array = []
 var _sweep_i := 0
 var _swept := {}
@@ -708,7 +716,7 @@ func _process(delta: float) -> void:
 # to the hill the moment it stands. This goes over everything else, or others would ask first.
 const ON_TOP := """
 	var hills = null
-	const STRUCTURES := [4, 5, 6, 7, 8, 20, 22, 25, 26, 28, 32, 37, 38, 39, 40, 41, 42, 43, 44, 45, 50, 53, 55, 58]
+	const STRUCTURES := [4, 5, 6, 7, 8, 20, 22, 25, 26, 28, 32, 37, 38, 39, 40, 41, 42, 43, 44, 45, 50, 53, 55, 58, 84, 85, 91]
 
 	func ground_error(t: int, at: Vector3, side: int) -> String:
 		if hills == null or hills.through() or not (t in STRUCTURES):
@@ -809,7 +817,7 @@ func _top(whole: Script, body: String):
 	_topped[whole] = out
 	return out
 
-const NET_ASKS := ["placement_error", "can_place", "ctd_site_error", "ctd_helipad_ground", "build_facility", "build_fob"]
+const NET_ASKS := ["placement_error", "can_place", "ctd_site_error", "ctd_helipad_ground", "build_facility", "build_fob", "outpost_error", "post_error", "stake_error", "build_outpost", "build_post"]
 # The computer's general looks for ground to build on by the same rules, and on our hills found none
 # at all: it never had a barracks or a factory, and its army never grew.
 const GENERAL_ASKS := ["_facility_site", "_shed_site", "_ring_site", "_radar_site", "_docks_site"]
@@ -1678,7 +1686,8 @@ func _take_command(n) -> void:
 			return
 	var top = _top(whole, ON_TOP) if whole != sc else null
 	if whole == sc:
-		sc = _make_sub(p, src + "\n" + ON_TOP.replace("\n\t", "\n"))
+		# kept under a name of its own: by the path alone we were handed the script above, without this layer
+		sc = _make_sub(p + "#top", src + "\n" + ON_TOP.replace("\n\t", "\n"))
 		top = sc
 	if top == null:
 		_api.log_warn("clicks: no layer for building on the hills")
@@ -1807,6 +1816,8 @@ func _process(dt: float) -> void:
 		if game != null:
 			_far.look(float(game.get("_cam_zoom")))
 	if _playing and game != null:
+		if _street != null:
+			_street.look(float(game.get("_cam_zoom")))
 		for s in _stores:
 			if is_instance_valid(s):
 				s.look(float(game.get("_cam_zoom")))
@@ -2072,6 +2083,91 @@ func _dress_ground(a) -> void:
 	for c in _ter.get_children():
 		if c is MeshInstance3D and str(c.name).begins_with("Top"):
 			c.material_override = mat
+	_lawn(mat)
+
+# Lawns and woodland floor after the aerial view. The game chooses the colour of its grass in one line of
+# its ground's shader; ours is set in just before it, so craters, trenches and tracks still fall on top.
+# The strip of ground round each house is drawn by a second copy of that shader. If an update changes
+# the line, the game's own grass stays.
+const LAWN_AT := "	alb = mix(alb, salb, sand_amt);"
+const LAWN_FN := "\nvoid fragment() {"
+const LAWN_MAPS := {"ht_lawn": "lawn.png", "ht_turf": "turf.png", "ht_grass_a": "textures/Grass005_1K-JPG_Color.jpg", "ht_grass_n": "textures/Grass005_1K-JPG_NormalGL.jpg", "ht_leaf_a": "textures/Ground023_1K-JPG_Color.jpg", "ht_leaf_n": "textures/Ground023_1K-JPG_NormalGL.jpg"}
+var _lawn_tex := {}
+var _lawn_was := []      # [material, the game's shader]
+func _lawn(mat) -> void:
+	if not (mat is ShaderMaterial) or mat.shader == null or not bool(_api.get_setting("with_lawns", true)):
+		return
+	for w in _lawn_was:
+		if w[0] == mat:
+			return
+	var code: String = mat.shader.code
+	if code.count(LAWN_AT) != 1 or code.count(LAWN_FN) != 1 or not code.contains("vec2 sgrad") or not code.contains("world_pos"):
+		_api.log_warn("the ground's shader has changed: the game's own grass stays")
+		return
+	if _lawn_tex.is_empty():
+		for k in LAWN_MAPS:
+			var f: String = _api.resolve_path(LAWN_MAPS[k])
+			var im: Image = Image.load_from_file(f) if FileAccess.file_exists(f) else null
+			if im == null:
+				_lawn_tex.clear()
+				_api.log_info("no lawns: %s is missing" % LAWN_MAPS[k])
+				return
+			im.generate_mipmaps()
+			_lawn_tex[k] = ImageTexture.create_from_image(im)
+	var sh := Shader.new()
+	sh.code = code.replace(LAWN_FN, "\n" + FileAccess.get_file_as_string(_api.resolve_path("lawn.gdshaderinc")) + LAWN_FN).replace(LAWN_AT, "	ht_ground(world_pos.xz, salb, sgrad);\n" + LAWN_AT)
+	if sh.get_shader_uniform_list().is_empty():
+		_api.log_warn("the lawns did not compile: the game's own grass stays")
+		return
+	_lawn_was.append([mat, mat.shader])
+	mat.shader = sh
+	for k in _lawn_tex:
+		mat.set_shader_parameter(k, _lawn_tex[k])
+	mat.set_shader_parameter("ht_ext", _ext)
+	_api.log_info("lawns laid (%d)" % _lawn_was.size())
+
+func _lawn_feet(a) -> void:
+	var wf = (a as Node).find_child("WallFoot", true, false)
+	if wf == null:
+		return
+	for c in wf.get_children():
+		if c is GeometryInstance3D:
+			var ms := [c.material_override]
+			if c is MeshInstance3D and c.mesh != null and c.mesh.get_surface_count() > 0:
+				ms.append(c.mesh.surface_get_material(0))
+			for m in ms:
+				if m is ShaderMaterial and m.shader != null and m.shader.code.contains(LAWN_AT):
+					_lawn(m)
+					return
+
+# street lights, signals, signs and fences: see street.gd
+var _street = null
+func _street_up(a) -> void:
+	_street_down()
+	if not bool(_api.get_setting("with_street", true)):
+		return
+	var g := GDScript.new()
+	g.source_code = FileAccess.get_file_as_string(_api.resolve_path("street.gd"))
+	if g.source_code == "" or g.reload() != OK:
+		_api.log_warn("street.gd is missing or did not compile: no street furniture")
+		return
+	_street = g.new()
+	var ok: bool = _street.begin(self, a, _api.resolve_path("street"), _ts)
+	_api.log_info(_street.note)
+	if not ok:
+		_street = null
+
+func _street_down() -> void:
+	if _street != null:
+		_street.end()
+	_street = null
+
+func _lawn_back() -> void:
+	for w in _lawn_was:
+		if w[0] != null:
+			w[0].shader = w[1]
+	_lawn_was.clear()
+	_lawn_tex.clear()
 
 # The plaster's height above its own ground is kept per object by the game, there is only room for
 # so many, and it will not draw such walls in batches. Our copy of the shader reads the ground's
@@ -2251,7 +2347,9 @@ func _in_water(x: float, z: float) -> bool:
 
 func _paint_material() -> ShaderMaterial:
 	var sh := Shader.new()
-	sh.code = FileAccess.get_file_as_string(_api.resolve_path("paint.gdshader"))
+	# lanes.png comes with the paving that follows the aerial view; a map without it keeps the plain roads
+	var real := FileAccess.file_exists(_api.resolve_path("lanes.png")) and FileAccess.file_exists(_api.resolve_path("paving.gdshader"))
+	sh.code = FileAccess.get_file_as_string(_api.resolve_path("paving.gdshader" if real else "paint.gdshader"))
 	var m := ShaderMaterial.new()
 	m.shader = sh
 	m.render_priority = -20
@@ -2260,6 +2358,16 @@ func _paint_material() -> ShaderMaterial:
 	im.generate_mipmaps()
 	m.set_shader_parameter("paint", ImageTexture.create_from_image(im))
 	m.set_shader_parameter("ext", _ext)
+	if real:
+		for k in [["lanes", "lanes.png"], ["worn_a", "textures/Asphalt031_1K-JPG_Color.jpg"], ["worn_n", "textures/Asphalt031_1K-JPG_NormalGL.jpg"], ["crack_a", "textures/Asphalt026C_1K-JPG_Color.jpg"], ["crack_n", "textures/Asphalt026C_1K-JPG_NormalGL.jpg"]]:
+			var tx := Image.load_from_file(_api.resolve_path(k[1]))
+			if tx == null:
+				_api.log_warn("road texture missing: %s" % k[1])
+				continue
+			if k[0] != "lanes":
+				tx.generate_mipmaps()
+			m.set_shader_parameter(k[0], ImageTexture.create_from_image(tx))
+		_api.log_info("paving follows the aerial view")
 	return m
 
 func _put_roads(pl, fm) -> String:
