@@ -2,9 +2,9 @@
   "id": "patriot_air_defense",
   "name": "Patriot Air Defense (BLUFOR)",
   "short_name": "Air Defense",
-  "version": "0.5.3",
+  "version": "0.6.4",
   "author": "",
-  "description": "BLUFOR radar towers and Patriot batteries. Put radar towers anywhere on the map; each one watches a small circle. Link towers to each other in a chain and link a Patriot to any one of them: it then uses the whole chain, until a lost tower breaks it. C-RAM guns stand alone anywhere and shoot down rockets and shells. The closest loaded battery fires at whatever its towers see. Pick them from the Buildings tab of the purchase panel, or press F5 in a match. Uses the radar and Patriot models of the Call to Defilade mod, whose folder must be installed (it may be switched off). Single player only.",
+  "description": "BLUFOR radar towers and Patriot batteries. Put radar towers anywhere on the map; each one watches a small circle. Link towers to each other in a chain and link a Patriot to any one of them: it then uses the whole chain, until a lost tower breaks it. Stationary Patriots link to a command truck, and the truck to the radars; a spy radar sees further than a tower. C-RAM guns stand alone anywhere and shoot down rockets and shells. The closest loaded battery fires at whatever its towers see. Pick them from the Buildings tab of the purchase panel, or press F5 in a match. Uses the radar and Patriot models of the Call to Defilade mod, whose folder must be installed (it may be switched off). Single player only.",
   "priority": 175,
   "depends": [],
   "entry": "main.gd"

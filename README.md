@@ -8,7 +8,7 @@
 - `DefiladeSE/` - the mod loader the mods here need, release 1.2.1, unchanged, by the DefiladeSE contributors (MIT, see its `LICENSE`).
   Copy what is inside this folder into the game folder, next to `Defilade.exe`.
 - `defilade_cheat_menu/` - the cheat and sandbox menu, version 1.1.5, unchanged, by the DefiladeSE Team. Goes into `Defilade/mods/`.
-- `patriot_air_defense/` - the Patriot Air Defense mod, version 0.5.3, complete. See its own README.
+- `patriot_air_defense/` - the Patriot Air Defense mod, version 0.6.4, complete. See its own README.
 
 The hometown map code (`mod/`) will not run by itself: map data is deliberately left out.
 Build your own data by following the guide.

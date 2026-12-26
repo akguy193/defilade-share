@@ -8,6 +8,9 @@ extends RefCounted
 var radars := {}       # id -> {pos, r, on}
 var wires := {}        # radar id -> {radar id: true}, always both ways
 var _nets := {}        # battery id -> radars it reaches; emptied on every change
+# Command trucks. A stationary battery can only be linked to one of these; the truck is linked
+# to radars and hands their picture (and their chains) on to every battery linked to it.
+var posts := {}        # id -> {pos, links: {radar id: true}}
 var batteries := {}    # id -> {pos, rounds, free, on, near, reach, links: {radar id: true}}
 
 func add_radar(id: int, pos: Vector3, r: float) -> void:
@@ -16,8 +19,24 @@ func add_radar(id: int, pos: Vector3, r: float) -> void:
 	_nets.clear()
 
 func add_battery(id: int, pos: Vector3, near: float, reach: float, rounds: int) -> void:
-	batteries[id] = {"pos": pos, "near": near, "reach": reach, "rounds": rounds, "free": true, "on": true, "links": {}, "gun": false}
+	batteries[id] = {"pos": pos, "near": near, "reach": reach, "rounds": rounds, "free": true, "on": true, "links": {}, "gun": false, "fixed": false}
 	_nets.clear()
+
+func add_post(id: int, pos: Vector3) -> void:
+	posts[id] = {"pos": pos, "links": {}}
+	_nets.clear()
+
+func is_fixed(id: int) -> bool:
+	return batteries.has(id) and batteries[id].fixed
+
+# The battery or command truck behind this id: the things that hold links.
+func _holder(id: int) -> Dictionary:
+	return batteries[id] if batteries.has(id) else posts.get(id, {})
+
+func can_link(id: int, to: int) -> bool:
+	if batteries.has(id):
+		return posts.has(to) or (radars.has(to) and not batteries[id].fixed)
+	return posts.has(id) and radars.has(to)
 
 # A C-RAM gun: linked like a battery, but it picks its own targets.
 func add_gun(id: int, pos: Vector3) -> void:
@@ -34,23 +53,26 @@ func drop(id: int) -> void:
 		w.erase(id)
 	_nets.clear()
 	batteries.erase(id)
+	posts.erase(id)
+	for p in posts.values():
+		p.links.erase(id)
 	for b in batteries.values():
 		b.links.erase(id)
 
-func linked(bat: int, radar: int) -> bool:
-	return batteries.has(bat) and batteries[bat].links.has(radar)
+func linked(id: int, to: int) -> bool:
+	return _holder(id).get("links", {}).has(to)
 
-# Links every one of these batteries to the radar; if all of them had it already, parts them.
-func link_all(bats: Array, radar: int) -> bool:
-	bats = bats.filter(func(b): return batteries.has(b))
-	if bats.is_empty() or not radars.has(radar):
+# Links every one of these to a radar or command truck; if all of them had it already, parts them.
+func link_all(ids: Array, to: int) -> bool:
+	ids = ids.filter(func(i): return can_link(i, to))
+	if ids.is_empty():
 		return false
-	var on := not bats.all(func(b): return batteries[b].links.has(radar))
-	for b in bats:
+	var on := not ids.all(func(i): return _holder(i).links.has(to))
+	for i in ids:
 		if on:
-			batteries[b].links[radar] = true
+			_holder(i).links[to] = true
 		else:
-			batteries[b].links.erase(radar)
+			_holder(i).links.erase(to)
 	_nets.clear()
 	return on
 
@@ -73,20 +95,21 @@ func wire(a: int, b: int) -> bool:
 
 # Takes every link off this battery or radar.
 func unlink(id: int) -> void:
-	if batteries.has(id):
-		batteries[id].links.clear()
+	if not _holder(id).is_empty():
+		_holder(id).links.clear()
 	if wires.has(id):
 		for n in wires[id]:
 			wires[n].erase(id)
 		wires[id].clear()
-		for b in batteries.values():
-			b.links.erase(id)
+	if wires.has(id) or posts.has(id):
+		for h in batteries.values() + posts.values():
+			h.links.erase(id)
 	_nets.clear()
 
 func has_links(id: int) -> bool:
-	if batteries.has(id):
-		return not batteries[id].links.is_empty()
-	return wires.has(id) and (not wires[id].is_empty() or batteries.values().any(func(b): return b.links.has(id)))
+	if not _holder(id).get("links", {}).is_empty() or not wires.get(id, {}).is_empty():
+		return true
+	return (batteries.values() + posts.values()).any(func(h): return h.links.has(id))
 
 func set_on(id: int, on: bool) -> void:
 	if radars[id].on != on:
@@ -108,17 +131,23 @@ func chain(from: Array) -> Dictionary:
 	return out
 
 # The radars this battery gets its picture from, through one link or a whole chain.
-func network(bat: int) -> Dictionary:
-	if not batteries.has(bat):
+func network(id: int) -> Dictionary:
+	if _holder(id).is_empty():
 		return {}
-	if not _nets.has(bat):
-		_nets[bat] = chain(batteries[bat].links.keys())
-	return _nets[bat]
+	if not _nets.has(id):
+		var from: Array = []
+		for l in _holder(id).links:
+			if radars.has(l):
+				from.append(l)
+			elif posts.has(l):
+				from.append_array(posts[l].links.keys())
+		_nets[id] = chain(from)
+	return _nets[id]
 
 # Radars that any battery reaches.
 func served() -> Dictionary:
 	var out := {}
-	for b in batteries:
+	for b in batteries.keys() + posts.keys():
 		out.merge(network(b))
 	return out
 
