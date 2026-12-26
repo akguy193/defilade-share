@@ -7,3 +7,10 @@ build_report.json
 last_source.json
 stores/
 config.py
+street.json
+street_preview.jpg
+street_junctions.jpg
+build_street.py
+lanes.png
+lawn.png
+turf.png
