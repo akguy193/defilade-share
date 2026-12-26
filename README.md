@@ -1,6 +1,7 @@
 # Defilade share
 
 - `guide/DEFILADE_REAL_MAP_GUIDE.md` - how to make a real-place map for Defilade. Start here.
+- `guide/SIGHT_AND_HILLS.md` - how to prepare real elevation and make sight lines follow the hills, with sample code. The mod in `mod/` does not have these sight rules yet.
 - `assets/` - building models and the prompt used to make them. See `assets/README.md`.
 - `assets/street/` - generic street kit: lights, signals, signs, fences and walls. Not tested as solid objects in the game. See its own README.
 - `mod/` - code of the hometown map mod, a snapshot of version 0.10.0 for Defilade v0.1.275, with new roads, lawns and street furniture. See `mod/README.md`.
